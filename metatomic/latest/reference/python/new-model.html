@@ -1,0 +1,939 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Miscellaneous" href="misc.html"><link rel="prev" title="Executing models" href="run-model.html">
+        <link rel="canonical" href="https://docs.metatensor.org/metatomic/latest/reference/python/new-model.html">
+        <link rel="prefetch" href="../../_static/images/metatomic-horizontal.png" as="image">
+        <link rel="prefetch" href="../../_static/images/metatomic-horizontal-dark.png" as="image">
+
+    <link rel="shortcut icon" href="../../_static/metatomic-64.png"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>Defining new models - Metatomic</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/metatomic.css?v=9065d556" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Metatomic</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/images/metatomic-horizontal.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/images/metatomic-horizontal-dark.png" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../c/index.html">C API reference</a><input aria-label="Toggle navigation of C API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../c/system.html">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c/model.html">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c/plugin.html">Plugin system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../cxx/index.html">C++ API reference</a><input aria-label="Toggle navigation of C++ API reference" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cxx/system.html">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cxx/model.html">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cxx/plugin.html">Plugin system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cxx/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cxx/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">Python API reference</a><input aria-label="Toggle navigation of Python API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="system.html">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="metadata.html">Metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="run-model.html">Executing models</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">Defining new models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../torch/index.html">PyTorch API reference</a><input aria-label="Toggle navigation of PyTorch API reference" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../torch/system.html">Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/metadata.html">Metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/run-model.html">Executing models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/new-model.html">Defining new models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/legacy.html">Legacy API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/wrappers.html">Model wrappers</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../torch/o3/index.html">O(3) symmetries</a><input aria-label="Toggle navigation of O(3) symmetries" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/conventions.html">Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/transformations.html">O(3) transformations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/tensors.html">Cartesian and spherical tensors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/symmetrized.html">Symmetrized models</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../json-formats.html">JSON data formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../units.html">Units</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../quantities/index.html">Standard quantities</a><input aria-label="Toggle navigation of Standard quantities" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/energy.html">Energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/energy.html#energy-ensemble">Energy ensemble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/energy.html#energy-uncertainty">Energy uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/non_conservative.html">Non-conservative force</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/non_conservative.html#non-conservative-stress">Non-conservative stress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/mass.html">Mass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/position.html">Position</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/momentum.html">Momentum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/velocity.html">Velocity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/charge.html">Charge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/heat_flux.html">Heat Flux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/spin_multiplicity.html">Spin multiplicity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/feature.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/variants.html">Variants</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../engines/index.html">Simulation engines</a><input aria-label="Toggle navigation of Simulation engines" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/ase.html">ASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/chemiscope.html">chemiscope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/eon.html">eOn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/gromacs.html">GROMACS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/ipi.html">i-PI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/lammps.html">LAMMPS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/plumed.html">PLUMED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/torchsim.html">TorchSim</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/ase/index.html">ASE tutorials</a><input aria-label="Toggle navigation of ASE tutorials" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/ase/1-md.html">Running Molecular Dynamics with ASE</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/torchsim/index.html">Torch-Sim tutorials</a><input aria-label="Toggle navigation of Torch-Sim tutorials" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torchsim/1-getting-started.html">Getting started with TorchSim</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torchsim/2-batched-md.html">Batched simulations with TorchSim</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/c/index.html">C API tutorials</a><input aria-label="Toggle navigation of C API tutorials" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/1-create-system.html">Creating <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/2-using-system.html">Using <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/3-model.html">Defining a custom model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/4-plugin.html">Creating a plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/torch/index.html">PyTorch tutorials</a><input aria-label="Toggle navigation of PyTorch tutorials" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torch/1-export-atomistic-model.html">Exporting a model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torch/2-model-with-pairs.html">Creating models that use pair lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torch/3-profiling.html">Profiling your models</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../devdoc/index.html">Developer documentation</a><input aria-label="Toggle navigation of Developer documentation" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../devdoc/get-started.html">Getting started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../devdoc/testing-plugins.html">Testing plugins</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../cite.html">Citing metatomic</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../_sources/reference/python/new-model.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="defining-new-models">
+<h1>Defining new models<a class="headerlink" href="#defining-new-models" title="Link to this heading">¶</a></h1>
+<p>Custom Python models can be defined by subclassing <a class="reference internal" href="#metatomic.BaseModel" title="metatomic.BaseModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></a> and
+implementing its abstract methods. Most of the time, it is easier to subclass
+one of the following classes, which provide a more convenient interface to
+define models based on a specific framework:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#metatomic.NumpyModel" title="metatomic.NumpyModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NumpyModel</span></code></a> for models that are implemented with <a class="reference external" href="https://numpy.org/">NumPy</a>;</p></li>
+<li><p><a class="reference internal" href="#metatomic.TorchModel" title="metatomic.TorchModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">TorchModel</span></code></a> for models that are implemented with <a class="reference external" href="https://pytorch.org/">PyTorch</a>.</p></li>
+</ul>
+<dl class="py class">
+<dt class="sig sig-object py" id="metatomic.NumpyModel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">metatomic.</span></span><span class="sig-name descname"><span class="pre">NumpyModel</span></span><a class="headerlink" href="#metatomic.NumpyModel" title="Link to this definition">¶</a></dt>
+<dd><p>Base class for NumPy-based atomistic models.</p>
+<p>This class provides a convenient way to implement models that use NumPy for their
+computations, by automatically setting the <a class="reference internal" href="system.html#metatomic.System.arrays_backend" title="metatomic.System.arrays_backend"><code class="xref py py-attr docutils literal notranslate"><span class="pre">System.arrays_backend</span></code></a> to
+<code class="docutils literal notranslate"><span class="pre">&quot;numpy&quot;</span></code> before calling the <a class="reference internal" href="#metatomic.NumpyModel.execute_inner" title="metatomic.NumpyModel.execute_inner"><code class="xref py py-meth docutils literal notranslate"><span class="pre">execute_inner()</span></code></a> method, ensuring that the
+system’s data will be accessible as NumPy arrays.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.NumpyModel.capabilities">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">capabilities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="metadata.html#metatomic.ModelCapabilities" title="metatomic.ModelCapabilities"><span class="pre">ModelCapabilities</span></a></span></span><a class="headerlink" href="#metatomic.NumpyModel.capabilities" title="Link to this definition">¶</a></dt>
+<dd><p>Get the capabilities of this model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="metadata.html#metatomic.ModelCapabilities" title="metatomic.ModelCapabilities"><em>ModelCapabilities</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.NumpyModel.execute_inner">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">execute_inner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">systems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="system.html#metatomic.System" title="metatomic.System"><span class="pre">System</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected_atoms</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/labels.html#metatensor.Labels" title="(in metatensor)"><span class="pre">Labels</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">requested_outputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><span class="pre">TensorMap</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_numpy.html#NumpyModel.execute_inner"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.NumpyModel.execute_inner" title="Link to this definition">¶</a></dt>
+<dd><p>Run the model and compute the requested outputs.</p>
+<p>This method should not be called directly. It is intended to be used through
+<a class="reference internal" href="run-model.html#metatomic.execute_model" title="metatomic.execute_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">execute_model()</span></code></a>, which handles unit conversion and can check inputs and
+outputs for consistency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>systems</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="system.html#metatomic.System" title="metatomic.System"><em>System</em></a><em>]</em>) – systems to run the model on, with their
+<a class="reference internal" href="system.html#metatomic.System.arrays_backend" title="metatomic.System.arrays_backend"><code class="xref py py-attr docutils literal notranslate"><span class="pre">System.arrays_backend</span></code></a> set to <code class="docutils literal notranslate"><span class="pre">&quot;numpy&quot;</span></code></p></li>
+<li><p><strong>selected_atoms</strong> (<a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/labels.html#metatensor.Labels" title="(in metatensor)"><em>Labels</em></a><em> | </em><em>None</em>) – optional selection of atoms to compute outputs for, or
+<code class="docutils literal notranslate"><span class="pre">None</span></code> to use all atoms</p></li>
+<li><p><strong>requested_outputs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a><em>]</em>) – outputs the model should compute</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the computed outputs, one <a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><code class="xref py py-class docutils literal notranslate"><span class="pre">metatensor.TensorMap</span></code></a> per
+requested output, in the same order</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><em>TensorMap</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.NumpyModel.metadata">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="metadata.html#metatomic.ModelMetadata" title="metatomic.ModelMetadata"><span class="pre">ModelMetadata</span></a></span></span><a class="headerlink" href="#metatomic.NumpyModel.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Get metadata describing this model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="metadata.html#metatomic.ModelMetadata" title="metatomic.ModelMetadata"><em>ModelMetadata</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.NumpyModel.requested_inputs">
+<span class="sig-name descname"><span class="pre">requested_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">requested_outputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_numpy.html#NumpyModel.requested_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.NumpyModel.requested_inputs" title="Link to this definition">¶</a></dt>
+<dd><p>List the additional per-system inputs this model needs.</p>
+<p>This method should be overridden by subclasses to specify any additional
+per-system inputs that the model requires. By default, it returns an empty list,
+indicating that no additional inputs are needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>requested_outputs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.NumpyModel.requested_pair_lists">
+<span class="sig-name descname"><span class="pre">requested_pair_lists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">requested_outputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="system.html#metatomic.PairListOptions" title="metatomic.PairListOptions"><span class="pre">PairListOptions</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_numpy.html#NumpyModel.requested_pair_lists"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.NumpyModel.requested_pair_lists" title="Link to this definition">¶</a></dt>
+<dd><p>List the pair lists (neighbor lists) this model needs as input.</p>
+<p>This method should be overridden by subclasses to specify the pair lists that
+the model requires. By default, it returns an empty list, indicating that no
+pair lists are needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>requested_outputs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="system.html#metatomic.PairListOptions" title="metatomic.PairListOptions"><em>PairListOptions</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.NumpyModel.set_options">
+<span class="sig-name descname"><span class="pre">set_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#metatomic.NumpyModel.set_options" title="Link to this definition">¶</a></dt>
+<dd><p>Configure this model with a set of options.</p>
+<p>When the model is loaded through a plugin (e.g. the Python plugin, see
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">metatomic.utils.python_plugin_path</span></code>), this function is called exactly
+once, right after loading the model and before any other method, with the
+options given to <a class="reference internal" href="run-model.html#metatomic.load_model" title="metatomic.load_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_model()</span></code></a> or <a class="reference internal" href="../c/model.html#c.mta_load_model" title="mta_load_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_load_model()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">options</span></code>
+is a new dictionary, which is empty if no options were given. The other methods
+of the model (including <a class="reference internal" href="#metatomic.NumpyModel.capabilities" title="metatomic.NumpyModel.capabilities"><code class="xref py py-meth docutils literal notranslate"><span class="pre">capabilities()</span></code></a>) can depend on the options.</p>
+<p>Options keys and values are always strings, and it is the responsibility of the
+model to validate the options and convert them to the right type. The
+default implementation rejects any option, models accepting options should
+override this method. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">set_options</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">_cutoff</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"cutoff"</span><span class="p">,</span> <span class="s2">"5.0"</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">options</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown options: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">options</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>options</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – options for this model, with string keys and values</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="metatomic.TorchModel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">metatomic.</span></span><span class="sig-name descname"><span class="pre">TorchModel</span></span><a class="headerlink" href="#metatomic.TorchModel" title="Link to this definition">¶</a></dt>
+<dd><p>Base class for PyTorch-based atomistic models.</p>
+<p>This class provides a convenient way to implement models that use PyTorch for their
+computations. It is also a <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Module</span></code></a>, so parameters, buffers and
+sub-modules can be registered as usual.</p>
+<p>Subclasses should implement the typical <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Module</span></code></a>’s
+<a class="reference internal" href="#metatomic.TorchModel.forward" title="metatomic.TorchModel.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a> instead of <a class="reference internal" href="#metatomic.BaseModel.execute_inner" title="metatomic.BaseModel.execute_inner"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BaseModel.execute_inner()</span></code></a> from
+<a class="reference internal" href="#metatomic.BaseModel" title="metatomic.BaseModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></a>. The <a class="reference internal" href="#metatomic.TorchModel.execute_inner" title="metatomic.TorchModel.execute_inner"><code class="xref py py-meth docutils literal notranslate"><span class="pre">execute_inner()</span></code></a> method is implemented by
+<a class="reference internal" href="#metatomic.TorchModel" title="metatomic.TorchModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">TorchModel</span></code></a> to handle gradients with autograd.</p>
+<p>Compared to <a class="reference internal" href="#metatomic.BaseModel" title="metatomic.BaseModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></a>, this class:</p>
+<ul class="simple">
+<li><p>sets the <a class="reference internal" href="system.html#metatomic.System.arrays_backend" title="metatomic.System.arrays_backend"><code class="xref py py-attr docutils literal notranslate"><span class="pre">System.arrays_backend</span></code></a> to <code class="docutils literal notranslate"><span class="pre">&quot;torch&quot;</span></code> before calling
+<a class="reference internal" href="#metatomic.TorchModel.forward" title="metatomic.TorchModel.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>, ensuring that the system’s data will be accessible as
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.Tensor</span></code></a>;</p></li>
+<li><p>uses automatic differentiation to compute the gradients with respect to
+<code class="docutils literal notranslate"><span class="pre">&quot;positions&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;strain&quot;</span></code> of outputs with <code class="docutils literal notranslate"><span class="pre">sample_kind=&quot;system&quot;</span></code>, unless
+the model already declares these gradients in its <a class="reference internal" href="#metatomic.TorchModel.capabilities" title="metatomic.TorchModel.capabilities"><code class="xref py py-meth docutils literal notranslate"><span class="pre">capabilities()</span></code></a>. This is
+done for <a class="reference internal" href="../../quantities/index.html#standard-quantities"><span class="std std-ref">standard quantities</span></a> which support gradients,
+and for any custom quantity with <code class="docutils literal notranslate"><span class="pre">sample_kind=&quot;system&quot;</span></code>. The gradients computed
+with autograd are automatically added to the capabilities of the model. For these
+gradients to be correct, the outputs must be computed from
+<a class="reference internal" href="system.html#metatomic.System.positions" title="metatomic.System.positions"><code class="xref py py-attr docutils literal notranslate"><span class="pre">System.positions</span></code></a>, <a class="reference internal" href="system.html#metatomic.System.cell" title="metatomic.System.cell"><code class="xref py py-attr docutils literal notranslate"><span class="pre">System.cell</span></code></a> and the pair vectors in
+<a class="reference internal" href="system.html#metatomic.System.pairs" title="metatomic.System.pairs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">System.pairs()</span></code></a>.</p></li>
+<li><p>collects the pair lists and additional inputs requested by all the sub-modules of
+this model in <a class="reference internal" href="#metatomic.TorchModel.requested_pair_lists" title="metatomic.TorchModel.requested_pair_lists"><code class="xref py py-meth docutils literal notranslate"><span class="pre">requested_pair_lists()</span></code></a> and <a class="reference internal" href="#metatomic.TorchModel.requested_inputs" title="metatomic.TorchModel.requested_inputs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">requested_inputs()</span></code></a>. Any
+sub-module defining a <code class="docutils literal notranslate"><span class="pre">requested_pair_lists()</span></code> or <code class="docutils literal notranslate"><span class="pre">requested_inputs()</span></code> method
+will be included, and duplicated requests will be merged together.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This class does not support <code class="xref py py-func docutils literal notranslate"><span class="pre">torch.jit.script()</span></code> or
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.compile.html#torch.compile" title="(in PyTorch v2.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">torch.compile()</span></code></a> at the top level, only eager PyTorch. It is still
+possible to script or compile sub-modules of the model:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyScriptedModel</span><span class="p">(</span><span class="n">TorchModel</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">submodule</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">jit</span><span class="o">.</span><span class="n">script</span><span class="p">(</span><span class="n">MySubModule</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">systems</span><span class="p">,</span> <span class="n">outputs</span><span class="p">,</span> <span class="n">selected_atoms</span><span class="p">):</span>
+        <span class="o">...</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">submodule</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+        <span class="o">...</span>
+
+
+<span class="nd">@torch</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">dynamic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compiled_function</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">pair_vectors</span><span class="p">,</span> <span class="n">pair_samples</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyCompiledModel</span><span class="p">(</span><span class="n">TorchModel</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">systems</span><span class="p">,</span> <span class="n">outputs</span><span class="p">,</span> <span class="n">selected_atoms</span><span class="p">):</span>
+        <span class="o">...</span>
+        <span class="n">compiled_function</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.TorchModel.capabilities">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">capabilities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="metadata.html#metatomic.ModelCapabilities" title="metatomic.ModelCapabilities"><span class="pre">ModelCapabilities</span></a></span></span><a class="headerlink" href="#metatomic.TorchModel.capabilities" title="Link to this definition">¶</a></dt>
+<dd><p>Get the capabilities of this model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="metadata.html#metatomic.ModelCapabilities" title="metatomic.ModelCapabilities"><em>ModelCapabilities</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.TorchModel.execute_inner">
+<span class="sig-name descname"><span class="pre">execute_inner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">systems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="system.html#metatomic.System" title="metatomic.System"><span class="pre">System</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected_atoms</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/labels.html#metatensor.Labels" title="(in metatensor)"><span class="pre">Labels</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">requested_outputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><span class="pre">TensorMap</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_torch.html#TorchModel.execute_inner"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.TorchModel.execute_inner" title="Link to this definition">¶</a></dt>
+<dd><p>Run the model by calling <a class="reference internal" href="#metatomic.TorchModel.forward" title="metatomic.TorchModel.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>, and compute the gradients that
+the model does not compute explicitly with autograd.</p>
+<p>This method should not be called directly, use <a class="reference internal" href="run-model.html#metatomic.execute_model" title="metatomic.execute_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">execute_model()</span></code></a>
+instead. It should also not be overridden by subclasses.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>systems</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="system.html#metatomic.System" title="metatomic.System"><em>System</em></a><em>]</em>)</p></li>
+<li><p><strong>selected_atoms</strong> (<a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/labels.html#metatensor.Labels" title="(in metatensor)"><em>Labels</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>requested_outputs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a><em>]</em>)</p></li>
+<li><p><strong>stream</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><em>TensorMap</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.TorchModel.forward">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">systems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="system.html#metatomic.System" title="metatomic.System"><span class="pre">System</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected_atoms</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/labels.html#metatensor.Labels" title="(in metatensor)"><span class="pre">Labels</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><span class="pre">TensorMap</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_torch.html#TorchModel.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.TorchModel.forward" title="Link to this definition">¶</a></dt>
+<dd><p>Run the model and compute the requested outputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>systems</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="system.html#metatomic.System" title="metatomic.System"><em>System</em></a><em>]</em>) – systems to run the model on, with their
+<a class="reference internal" href="system.html#metatomic.System.arrays_backend" title="metatomic.System.arrays_backend"><code class="xref py py-attr docutils literal notranslate"><span class="pre">System.arrays_backend</span></code></a> set to <code class="docutils literal notranslate"><span class="pre">&quot;torch&quot;</span></code></p></li>
+<li><p><strong>outputs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a><em>]</em>) – outputs the model should compute. The gradients computed with
+autograd are removed from these requests.</p></li>
+<li><p><strong>selected_atoms</strong> (<a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/labels.html#metatensor.Labels" title="(in metatensor)"><em>Labels</em></a><em> | </em><em>None</em>) – optional selection of atoms to compute outputs for, or
+<code class="docutils literal notranslate"><span class="pre">None</span></code> to use all atoms</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the computed outputs, one <a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><code class="xref py py-class docutils literal notranslate"><span class="pre">metatensor.TensorMap</span></code></a> per
+requested output, in the same order</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><em>TensorMap</em></a>]</p>
+</dd>
+</dl>
+<p>When running on CUDA, <a class="reference internal" href="#metatomic.TorchModel.forward" title="metatomic.TorchModel.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a> is called with the stream given to
+<a class="reference internal" href="run-model.html#metatomic.execute_model" title="metatomic.execute_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">execute_model()</span></code></a> set as the current torch stream. The model should
+submit all its work to this stream. By default, torch operations use the current
+stream, so most models don’t need to do anything specific. If a model wants to
+use other streams (i.e. use <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">torch.cuda.stream(...)</span></code>), it should make
+these streams wait for the current one before using the systems’ data, and make
+the current stream wait for them before returning.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.TorchModel.metadata">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="metadata.html#metatomic.ModelMetadata" title="metatomic.ModelMetadata"><span class="pre">ModelMetadata</span></a></span></span><a class="headerlink" href="#metatomic.TorchModel.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Get metadata describing this model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="metadata.html#metatomic.ModelMetadata" title="metatomic.ModelMetadata"><em>ModelMetadata</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.TorchModel.requested_inputs">
+<span class="sig-name descname"><span class="pre">requested_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">requested_outputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#metatomic.TorchModel.requested_inputs" title="Link to this definition">¶</a></dt>
+<dd><p>List the additional per-system inputs this model needs when computing the
+requested outputs.</p>
+<p>This method should be overridden by subclasses to specify any additional
+per-system inputs that the model requires. By default, it returns an empty list,
+indicating that no additional inputs are needed.</p>
+<p>The inputs requested by any sub-module of this model (any
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Module</span></code></a> with a <code class="docutils literal notranslate"><span class="pre">requested_inputs()</span></code> method) are
+automatically added to the ones returned by the implementation in the subclass.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>requested_outputs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a><em>]</em>) – outputs the model will compute. As for
+<a class="reference internal" href="#metatomic.TorchModel.forward" title="metatomic.TorchModel.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>, the gradients computed with autograd are removed from
+these requests.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.TorchModel.requested_pair_lists">
+<span class="sig-name descname"><span class="pre">requested_pair_lists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">requested_outputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="system.html#metatomic.PairListOptions" title="metatomic.PairListOptions"><span class="pre">PairListOptions</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#metatomic.TorchModel.requested_pair_lists" title="Link to this definition">¶</a></dt>
+<dd><p>List the pair lists (neighbor lists) this model needs as input when computing
+the requested outputs.</p>
+<p>This method should be overridden by subclasses to specify the pair lists that
+the model requires. By default, it returns an empty list, indicating that no
+pair lists are needed.</p>
+<p>The pair lists requested by any sub-module of this model (any
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Module</span></code></a> with a <code class="docutils literal notranslate"><span class="pre">requested_pair_lists()</span></code> method) are
+automatically added to the ones returned by the implementation in the subclass.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>requested_outputs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a><em>]</em>) – outputs the model will compute. As for
+<a class="reference internal" href="#metatomic.TorchModel.forward" title="metatomic.TorchModel.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>, the gradients computed with autograd are removed from
+these requests.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="system.html#metatomic.PairListOptions" title="metatomic.PairListOptions"><em>PairListOptions</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.TorchModel.set_options">
+<span class="sig-name descname"><span class="pre">set_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#metatomic.TorchModel.set_options" title="Link to this definition">¶</a></dt>
+<dd><p>Configure this model with a set of options.</p>
+<p>When the model is loaded through a plugin (e.g. the Python plugin, see
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">metatomic.utils.python_plugin_path</span></code>), this function is called exactly
+once, right after loading the model and before any other method, with the
+options given to <a class="reference internal" href="run-model.html#metatomic.load_model" title="metatomic.load_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_model()</span></code></a> or <a class="reference internal" href="../c/model.html#c.mta_load_model" title="mta_load_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_load_model()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">options</span></code>
+is a new dictionary, which is empty if no options were given. The other methods
+of the model (including <a class="reference internal" href="#metatomic.TorchModel.capabilities" title="metatomic.TorchModel.capabilities"><code class="xref py py-meth docutils literal notranslate"><span class="pre">capabilities()</span></code></a>) can depend on the options.</p>
+<p>Options keys and values are always strings, and it is the responsibility of the
+model to validate the options and convert them to the right type. The
+default implementation rejects any option, models accepting options should
+override this method. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">set_options</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">_cutoff</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"cutoff"</span><span class="p">,</span> <span class="s2">"5.0"</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">options</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown options: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">options</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>options</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – options for this model, with string keys and values</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="py class">
+<dt class="sig sig-object py" id="metatomic.BaseModel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">metatomic.</span></span><span class="sig-name descname"><span class="pre">BaseModel</span></span><a class="headerlink" href="#metatomic.BaseModel" title="Link to this definition">¶</a></dt>
+<dd><p>Abstract base class for atomistic models.</p>
+<p>This class provides a Python interface for implementing custom models. Users can
+inherit from this class, override the abstract methods, and then run the model with
+<a class="reference internal" href="run-model.html#metatomic.execute_model" title="metatomic.execute_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">execute_model()</span></code></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.BaseModel.capabilities">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">capabilities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="metadata.html#metatomic.ModelCapabilities" title="metatomic.ModelCapabilities"><span class="pre">ModelCapabilities</span></a></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_base.html#BaseModel.capabilities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.BaseModel.capabilities" title="Link to this definition">¶</a></dt>
+<dd><p>Get the capabilities of this model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="metadata.html#metatomic.ModelCapabilities" title="metatomic.ModelCapabilities"><em>ModelCapabilities</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.BaseModel.execute_inner">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">execute_inner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">systems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="system.html#metatomic.System" title="metatomic.System"><span class="pre">System</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected_atoms</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/labels.html#metatensor.Labels" title="(in metatensor)"><span class="pre">Labels</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">requested_outputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><span class="pre">TensorMap</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_base.html#BaseModel.execute_inner"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.BaseModel.execute_inner" title="Link to this definition">¶</a></dt>
+<dd><p>Run the model and compute the requested outputs.</p>
+<p>This method should not be called directly. It is intended to be used through
+<a class="reference internal" href="run-model.html#metatomic.execute_model" title="metatomic.execute_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">execute_model()</span></code></a>, which handles unit conversion and can check inputs and
+outputs for consistency.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">systems</span></code> are non-owning views of systems owned by the caller, and their
+<a class="reference internal" href="system.html#metatomic.System.arrays_backend" title="metatomic.System.arrays_backend"><code class="xref py py-attr docutils literal notranslate"><span class="pre">System.arrays_backend</span></code></a> is not set. Implementations should set it
+before accessing the positions, cell, etc.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>systems</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="system.html#metatomic.System" title="metatomic.System"><em>System</em></a><em>]</em>) – systems to run the model on</p></li>
+<li><p><strong>selected_atoms</strong> (<a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/labels.html#metatensor.Labels" title="(in metatensor)"><em>Labels</em></a><em> | </em><em>None</em>) – optional selection of atoms to compute outputs for, or
+<code class="docutils literal notranslate"><span class="pre">None</span></code> to use all atoms</p></li>
+<li><p><strong>requested_outputs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a><em>]</em>) – outputs the model should compute</p></li>
+<li><p><strong>stream</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) – stream on which the data of the systems is ready, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.
+See <a class="reference internal" href="../c/model.html#c.mta_execute_model" title="mta_execute_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_execute_model()</span></code></a> for the possible values. If a stream is
+given, the model must either submit its work to this stream or synchronize
+with it, and the outputs must be ready on this stream when this function
+returns. If no stream is given, the model must wait for all its work to
+finish before returning.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the computed outputs, one <a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><code class="xref py py-class docutils literal notranslate"><span class="pre">metatensor.TensorMap</span></code></a> per
+requested output, in the same order</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.metatensor.org/latest/core/reference/python/tensor.html#metatensor.TensorMap" title="(in metatensor)"><em>TensorMap</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.BaseModel.metadata">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="metadata.html#metatomic.ModelMetadata" title="metatomic.ModelMetadata"><span class="pre">ModelMetadata</span></a></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_base.html#BaseModel.metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.BaseModel.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Get metadata describing this model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="metadata.html#metatomic.ModelMetadata" title="metatomic.ModelMetadata"><em>ModelMetadata</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.BaseModel.requested_inputs">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">requested_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">requested_outputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_base.html#BaseModel.requested_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.BaseModel.requested_inputs" title="Link to this definition">¶</a></dt>
+<dd><p>List the additional per-system inputs this model needs when computing the
+requested outputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>requested_outputs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a><em>]</em>) – outputs the model will compute</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.BaseModel.requested_pair_lists">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">requested_pair_lists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">requested_outputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><span class="pre">Quantity</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="system.html#metatomic.PairListOptions" title="metatomic.PairListOptions"><span class="pre">PairListOptions</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_base.html#BaseModel.requested_pair_lists"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.BaseModel.requested_pair_lists" title="Link to this definition">¶</a></dt>
+<dd><p>List the pair lists (neighbor lists) this model needs as input when computing
+the requested outputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>requested_outputs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference internal" href="metadata.html#metatomic.Quantity" title="metatomic.Quantity"><em>Quantity</em></a><em>]</em>) – outputs the model will compute</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="system.html#metatomic.PairListOptions" title="metatomic.PairListOptions"><em>PairListOptions</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="metatomic.BaseModel.set_options">
+<span class="sig-name descname"><span class="pre">set_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../../_modules/metatomic/_model/_base.html#BaseModel.set_options"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#metatomic.BaseModel.set_options" title="Link to this definition">¶</a></dt>
+<dd><p>Configure this model with a set of options.</p>
+<p>When the model is loaded through a plugin (e.g. the Python plugin, see
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">metatomic.utils.python_plugin_path</span></code>), this function is called exactly
+once, right after loading the model and before any other method, with the
+options given to <a class="reference internal" href="run-model.html#metatomic.load_model" title="metatomic.load_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_model()</span></code></a> or <a class="reference internal" href="../c/model.html#c.mta_load_model" title="mta_load_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_load_model()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">options</span></code>
+is a new dictionary, which is empty if no options were given. The other methods
+of the model (including <a class="reference internal" href="#metatomic.BaseModel.capabilities" title="metatomic.BaseModel.capabilities"><code class="xref py py-meth docutils literal notranslate"><span class="pre">capabilities()</span></code></a>) can depend on the options.</p>
+<p>Options keys and values are always strings, and it is the responsibility of the
+model to validate the options and convert them to the right type. The
+default implementation rejects any option, models accepting options should
+override this method. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">set_options</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">_cutoff</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">options</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"cutoff"</span><span class="p">,</span> <span class="s2">"5.0"</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">options</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown options: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">options</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>options</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – options for this model, with string keys and values</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="misc.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Miscellaneous</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="run-model.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Executing models</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, the metatomic developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Defining new models</a><ul>
+<li><a class="reference internal" href="#metatomic.NumpyModel"><code class="docutils literal notranslate"><span class="pre">NumpyModel</span></code></a><ul>
+<li><a class="reference internal" href="#metatomic.NumpyModel.capabilities"><code class="docutils literal notranslate"><span class="pre">NumpyModel.capabilities()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.NumpyModel.execute_inner"><code class="docutils literal notranslate"><span class="pre">NumpyModel.execute_inner()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.NumpyModel.metadata"><code class="docutils literal notranslate"><span class="pre">NumpyModel.metadata()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.NumpyModel.requested_inputs"><code class="docutils literal notranslate"><span class="pre">NumpyModel.requested_inputs()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.NumpyModel.requested_pair_lists"><code class="docutils literal notranslate"><span class="pre">NumpyModel.requested_pair_lists()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.NumpyModel.set_options"><code class="docutils literal notranslate"><span class="pre">NumpyModel.set_options()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#metatomic.TorchModel"><code class="docutils literal notranslate"><span class="pre">TorchModel</span></code></a><ul>
+<li><a class="reference internal" href="#metatomic.TorchModel.capabilities"><code class="docutils literal notranslate"><span class="pre">TorchModel.capabilities()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.TorchModel.execute_inner"><code class="docutils literal notranslate"><span class="pre">TorchModel.execute_inner()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.TorchModel.forward"><code class="docutils literal notranslate"><span class="pre">TorchModel.forward()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.TorchModel.metadata"><code class="docutils literal notranslate"><span class="pre">TorchModel.metadata()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.TorchModel.requested_inputs"><code class="docutils literal notranslate"><span class="pre">TorchModel.requested_inputs()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.TorchModel.requested_pair_lists"><code class="docutils literal notranslate"><span class="pre">TorchModel.requested_pair_lists()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.TorchModel.set_options"><code class="docutils literal notranslate"><span class="pre">TorchModel.set_options()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#metatomic.BaseModel"><code class="docutils literal notranslate"><span class="pre">BaseModel</span></code></a><ul>
+<li><a class="reference internal" href="#metatomic.BaseModel.capabilities"><code class="docutils literal notranslate"><span class="pre">BaseModel.capabilities()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.BaseModel.execute_inner"><code class="docutils literal notranslate"><span class="pre">BaseModel.execute_inner()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.BaseModel.metadata"><code class="docutils literal notranslate"><span class="pre">BaseModel.metadata()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.BaseModel.requested_inputs"><code class="docutils literal notranslate"><span class="pre">BaseModel.requested_inputs()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.BaseModel.requested_pair_lists"><code class="docutils literal notranslate"><span class="pre">BaseModel.requested_pair_lists()</span></code></a></li>
+<li><a class="reference internal" href="#metatomic.BaseModel.set_options"><code class="docutils literal notranslate"><span class="pre">BaseModel.set_options()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/js/custom.js?v=4b1677b9"></script>
+    <script data-domain="docs.metatensor.org" defer="defer" src="https://plausible.io/js/script.js"></script>
+    </body>
+</html>

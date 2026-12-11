@@ -1,0 +1,998 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Model" href="model.html"><link rel="prev" title="C++ API reference" href="index.html">
+        <link rel="canonical" href="https://docs.metatensor.org/metatomic/latest/reference/cxx/system.html">
+        <link rel="prefetch" href="../../_static/images/metatomic-horizontal.png" as="image">
+        <link rel="prefetch" href="../../_static/images/metatomic-horizontal-dark.png" as="image">
+
+    <link rel="shortcut icon" href="../../_static/metatomic-64.png"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>System - Metatomic</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/metatomic.css?v=9065d556" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Metatomic</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/images/metatomic-horizontal.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/images/metatomic-horizontal-dark.png" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../c/index.html">C API reference</a><input aria-label="Toggle navigation of C API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../c/system.html">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c/model.html">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c/plugin.html">Plugin system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../c/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">C++ API reference</a><input aria-label="Toggle navigation of C++ API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.html">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plugin.html">Plugin system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../python/index.html">Python API reference</a><input aria-label="Toggle navigation of Python API reference" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../python/system.html">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/metadata.html">Metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/run-model.html">Executing models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/new-model.html">Defining new models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../torch/index.html">PyTorch API reference</a><input aria-label="Toggle navigation of PyTorch API reference" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../torch/system.html">Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/metadata.html">Metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/run-model.html">Executing models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/new-model.html">Defining new models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/legacy.html">Legacy API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/wrappers.html">Model wrappers</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../torch/o3/index.html">O(3) symmetries</a><input aria-label="Toggle navigation of O(3) symmetries" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/conventions.html">Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/transformations.html">O(3) transformations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/tensors.html">Cartesian and spherical tensors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/symmetrized.html">Symmetrized models</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../json-formats.html">JSON data formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../units.html">Units</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../quantities/index.html">Standard quantities</a><input aria-label="Toggle navigation of Standard quantities" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/energy.html">Energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/energy.html#energy-ensemble">Energy ensemble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/energy.html#energy-uncertainty">Energy uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/non_conservative.html">Non-conservative force</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/non_conservative.html#non-conservative-stress">Non-conservative stress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/mass.html">Mass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/position.html">Position</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/momentum.html">Momentum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/velocity.html">Velocity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/charge.html">Charge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/heat_flux.html">Heat Flux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/spin_multiplicity.html">Spin multiplicity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/feature.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/variants.html">Variants</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../engines/index.html">Simulation engines</a><input aria-label="Toggle navigation of Simulation engines" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/ase.html">ASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/chemiscope.html">chemiscope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/eon.html">eOn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/gromacs.html">GROMACS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/ipi.html">i-PI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/lammps.html">LAMMPS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/plumed.html">PLUMED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/torchsim.html">TorchSim</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/ase/index.html">ASE tutorials</a><input aria-label="Toggle navigation of ASE tutorials" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/ase/1-md.html">Running Molecular Dynamics with ASE</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/torchsim/index.html">Torch-Sim tutorials</a><input aria-label="Toggle navigation of Torch-Sim tutorials" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torchsim/1-getting-started.html">Getting started with TorchSim</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torchsim/2-batched-md.html">Batched simulations with TorchSim</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/c/index.html">C API tutorials</a><input aria-label="Toggle navigation of C API tutorials" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/1-create-system.html">Creating <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/2-using-system.html">Using <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/3-model.html">Defining a custom model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/4-plugin.html">Creating a plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/torch/index.html">PyTorch tutorials</a><input aria-label="Toggle navigation of PyTorch tutorials" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torch/1-export-atomistic-model.html">Exporting a model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torch/2-model-with-pairs.html">Creating models that use pair lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torch/3-profiling.html">Profiling your models</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../devdoc/index.html">Developer documentation</a><input aria-label="Toggle navigation of Developer documentation" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../devdoc/get-started.html">Getting started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../devdoc/testing-plugins.html">Testing plugins</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../cite.html">Citing metatomic</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../_sources/reference/cxx/system.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="system">
+<h1>System<a class="headerlink" href="#system" title="Link to this heading">¶</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6SystemE">
+<span id="_CPPv3N9metatomic6SystemE"></span><span id="_CPPv2N9metatomic6SystemE"></span><span id="metatomic::System"></span><span class="target" id="classmetatomic_1_1_system"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">System</span></span></span><a class="headerlink" href="#_CPPv4N9metatomic6SystemE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>A <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> contains all the information about an atomistic system, and is used as the input of atomistic models.</p>
+<p>This is a RAII wrapper around the <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code> type from the C API. It can either own the underlying system (in which case it is freed with the <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>), or be a non-owning view into a system owned elsewhere (for example a system passed to a model by the runtime).</p>
+<p>The data of a system (types, positions, cell, pbc, pair lists and custom data) can be views of the engine’s own buffers, which the engine modifies between calls to the model. A model that keeps any of this data after <code class="docutils literal notranslate"><span class="pre">execute_inner</span></code> returns must make its own copy. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6System6SystemERKNSt6stringE12DLPackTensor12DLPackTensor12DLPackTensor12DLPackTensor">
+<span id="_CPPv3N9metatomic6System6SystemERKNSt6stringE12DLPackTensor12DLPackTensor12DLPackTensor12DLPackTensor"></span><span id="_CPPv2N9metatomic6System6SystemERKNSt6stringE12DLPackTensor12DLPackTensor12DLPackTensor12DLPackTensor"></span><span id="metatomic::System::System__ssCR.DLPackTensor.DLPackTensor.DLPackTensor.DLPackTensor"></span><span class="target" id="classmetatomic_1_1_system_1aa183ad658c3f9937507e57c79503389b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">System</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">length_unit</span></span>, <span class="n"><span class="pre">DLPackTensor</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">types</span></span>, <span class="n"><span class="pre">DLPackTensor</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">positions</span></span>, <span class="n"><span class="pre">DLPackTensor</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cell</span></span>, <span class="n"><span class="pre">DLPackTensor</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pbc</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic6System6SystemERKNSt6stringE12DLPackTensor12DLPackTensor12DLPackTensor12DLPackTensor" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Create a new <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> from DLPack tensors.</p>
+<p>Ownership of all four tensors is transferred to the new <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>.</p>
+<p>All the work producing the data of these tensors (for example on a CUDA stream or a Metal command queue) must be complete before calling this function.</p>
+<p>
+The dtype and layout required for each tensor are validated by <code class="docutils literal notranslate"><span class="pre">mta_system_create</span></code>; see the C API documentation for details. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>length_unit</strong> – unit of length used by <code class="docutils literal notranslate"><span class="pre">positions</span></code> and <code class="docutils literal notranslate"><span class="pre">cell</span></code></p></li>
+<li><p><strong>types</strong> – tensor with shape <code class="docutils literal notranslate"><span class="pre">(n_atoms,)</span></code> of atomic types </p></li>
+<li><p><strong>positions</strong> – tensor with shape <code class="docutils literal notranslate"><span class="pre">(n_atoms,</span> <span class="pre">3)</span></code> of atomic positions </p></li>
+<li><p><strong>cell</strong> – tensor with shape <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">3)</span></code> of the unit cell vectors </p></li>
+<li><p><strong>pbc</strong> – tensor with shape <code class="docutils literal notranslate"><span class="pre">(3,)</span></code> of periodic boundary conditions</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6System6SystemERK6System">
+<span id="_CPPv3N9metatomic6System6SystemERK6System"></span><span id="_CPPv2N9metatomic6System6SystemERK6System"></span><span id="metatomic::System::System__SystemCR"></span><span class="target" id="classmetatomic_1_1_system_1a470ff9eee32620ae5d153443d5d6a5d0"></span><span class="sig-name descname"><span class="n"><span class="pre">System</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic6System6SystemERK6System" title="metatomic::System::System"><span class="n"><span class="pre">System</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N9metatomic6System6SystemERK6System" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is not copy-constructible </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6SystemaSERK6System">
+<span id="_CPPv3N9metatomic6SystemaSERK6System"></span><span id="_CPPv2N9metatomic6SystemaSERK6System"></span><span id="metatomic::System::assign-operator__SystemCR"></span><span class="target" id="classmetatomic_1_1_system_1aa9b9ec97a1a43d0ac98d96f1e57958a9"></span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N9metatomic6SystemaSERK6System" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is not copy-assignable </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6System6SystemERR6System">
+<span id="_CPPv3N9metatomic6System6SystemERR6System"></span><span id="_CPPv2N9metatomic6System6SystemERR6System"></span><span id="metatomic::System::System__SystemRR"></span><span class="target" id="classmetatomic_1_1_system_1ae11695d476d82cb365eaadd9642976cb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">System</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N9metatomic6System6SystemERR6System" title="metatomic::System::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N9metatomic6System6SystemERR6System" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is move-constructible </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6SystemaSERR6System">
+<span id="_CPPv3N9metatomic6SystemaSERR6System"></span><span id="_CPPv2N9metatomic6SystemaSERR6System"></span><span id="metatomic::System::assign-operator__SystemRR"></span><span class="target" id="classmetatomic_1_1_system_1a727bdc054e88f1f836f0d76b1ce99351"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N9metatomic6SystemaSERR6System" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is move-assignable </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System4sizeEv">
+<span id="_CPPv3NK9metatomic6System4sizeEv"></span><span id="_CPPv2NK9metatomic6System4sizeEv"></span><span id="metatomic::System::sizeC"></span><span class="target" id="classmetatomic_1_1_system_1a2f9bac8a8038220f50f0e95492c654e6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System4sizeEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the number of atoms in this system. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System11length_unitEv">
+<span id="_CPPv3NK9metatomic6System11length_unitEv"></span><span id="_CPPv2NK9metatomic6System11length_unitEv"></span><span id="metatomic::System::length_unitC"></span><span class="target" id="classmetatomic_1_1_system_1a9e662d7b2c20d4c33698017962cc0a80"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">length_unit</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System11length_unitEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the unit of length used by the positions and cell of this system. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System5typesEv">
+<span id="_CPPv3NK9metatomic6System5typesEv"></span><span id="_CPPv2NK9metatomic6System5typesEv"></span><span id="metatomic::System::typesC"></span><span class="target" id="classmetatomic_1_1_system_1a5e408b8068c22ef66d2411deb6ab76f3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">DLPackTensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">types</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System5typesEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the atomic types of all atoms in this system, as a tensor with shape <code class="docutils literal notranslate"><span class="pre">(n_atoms,)</span></code>.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="docutils literal notranslate"><span class="pre">data</span></code> for the meaning of the returned tensor. </p>
+</div>
+</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System9positionsEv">
+<span id="_CPPv3NK9metatomic6System9positionsEv"></span><span id="_CPPv2NK9metatomic6System9positionsEv"></span><span id="metatomic::System::positionsC"></span><span class="target" id="classmetatomic_1_1_system_1ad320261def0824c5b5bd74707e1954dc"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">DLPackTensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">positions</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System9positionsEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the positions of all atoms in this system, as a tensor with shape <code class="docutils literal notranslate"><span class="pre">(n_atoms,</span> <span class="pre">3)</span></code>.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="docutils literal notranslate"><span class="pre">data</span></code> for the meaning of the returned tensor. </p>
+</div>
+</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System4cellEv">
+<span id="_CPPv3NK9metatomic6System4cellEv"></span><span id="_CPPv2NK9metatomic6System4cellEv"></span><span id="metatomic::System::cellC"></span><span class="target" id="classmetatomic_1_1_system_1a58e1471f51a55e513bb993c686c97eaa"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">DLPackTensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cell</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System4cellEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the unit cell of this system, as a tensor with shape <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">3)</span></code>.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="docutils literal notranslate"><span class="pre">data</span></code> for the meaning of the returned tensor. </p>
+</div>
+</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System3pbcEv">
+<span id="_CPPv3NK9metatomic6System3pbcEv"></span><span id="_CPPv2NK9metatomic6System3pbcEv"></span><span id="metatomic::System::pbcC"></span><span class="target" id="classmetatomic_1_1_system_1ac0d58d433ca62889ff4fb25e116677a0"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">DLPackTensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pbc</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System3pbcEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the periodic boundary conditions of this system, as a tensor with shape <code class="docutils literal notranslate"><span class="pre">(3,)</span></code>.</p>
+<p><div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="docutils literal notranslate"><span class="pre">data</span></code> for the meaning of the returned tensor. </p>
+</div>
+</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6System9add_pairsERK15PairListOptionsN10metatensor11TensorBlockE">
+<span id="_CPPv3N9metatomic6System9add_pairsERK15PairListOptionsN10metatensor11TensorBlockE"></span><span id="_CPPv2N9metatomic6System9add_pairsERK15PairListOptionsN10metatensor11TensorBlockE"></span><span id="metatomic::System::add_pairs__PairListOptionsCR.metatensor::TensorBlock"></span><span class="target" id="classmetatomic_1_1_system_1aa0e0a50260b70e81a764df9314443653"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_pairs</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptionsE" title="metatomic::PairListOptions"><span class="n"><span class="pre">PairListOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">options</span></span>, <span class="n"><span class="pre">metatensor</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/cxx/block.html#_CPPv4N10metatensor11TensorBlockE" title="(in metatensor)"><span class="n"><span class="pre">TensorBlock</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">pairs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic6System9add_pairsERK15PairListOptionsN10metatensor11TensorBlockE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Add a pair list (i.e. neighbor list) to this system.</p>
+<p>Ownership of <code class="docutils literal notranslate"><span class="pre">pairs</span></code> is transferred to this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>.</p>
+<p>All the work producing the data of <code class="docutils literal notranslate"><span class="pre">pairs</span></code> (for example on a CUDA stream or a Metal command queue) must be complete before calling this function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>options</strong> – options describing the pair list </p></li>
+<li><p><strong>pairs</strong> – pairs data, stored as a metatensor block </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6System9add_pairsERKNSt6stringEN10metatensor11TensorBlockE">
+<span id="_CPPv3N9metatomic6System9add_pairsERKNSt6stringEN10metatensor11TensorBlockE"></span><span id="_CPPv2N9metatomic6System9add_pairsERKNSt6stringEN10metatensor11TensorBlockE"></span><span id="metatomic::System::add_pairs__ssCR.metatensor::TensorBlock"></span><span class="target" id="classmetatomic_1_1_system_1a1fe98f054a6d0047100dd5c83df7d837"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_pairs</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">options_json</span></span>, <span class="n"><span class="pre">metatensor</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/cxx/block.html#_CPPv4N10metatensor11TensorBlockE" title="(in metatensor)"><span class="n"><span class="pre">TensorBlock</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">pairs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic6System9add_pairsERKNSt6stringEN10metatensor11TensorBlockE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Add a pair list (i.e. neighbor list) to this system.</p>
+<p>Ownership of <code class="docutils literal notranslate"><span class="pre">pairs</span></code> is transferred to this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>.</p>
+<p>All the work producing the data of <code class="docutils literal notranslate"><span class="pre">pairs</span></code> (for example on a CUDA stream or a Metal command queue) must be complete before calling this function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>options_json</strong> – JSON-serialized <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options"><span class="std std-ref"><span class="pre">PairListOptions</span></span></a></code> describing the pair list </p></li>
+<li><p><strong>pairs</strong> – pairs data, stored as a metatensor block </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System5pairsERK15PairListOptions">
+<span id="_CPPv3NK9metatomic6System5pairsERK15PairListOptions"></span><span id="_CPPv2NK9metatomic6System5pairsERK15PairListOptions"></span><span id="metatomic::System::pairs__PairListOptionsCRC"></span><span class="target" id="classmetatomic_1_1_system_1a1cd007fe11451e28de3647902134e555"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">metatensor</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/cxx/block.html#_CPPv4N10metatensor11TensorBlockE" title="(in metatensor)"><span class="n"><span class="pre">TensorBlock</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pairs</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptionsE" title="metatomic::PairListOptions"><span class="n"><span class="pre">PairListOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">options</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System5pairsERK15PairListOptions" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get a previously stored pair list matching the given <code class="docutils literal notranslate"><span class="pre">options_json</span></code>.</p>
+<p>The returned block is a non-owning view into data owned by this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>, and is only valid for as long as this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is alive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>options</strong> – options identifying the pair list to retrieve </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System5pairsERKNSt6stringE">
+<span id="_CPPv3NK9metatomic6System5pairsERKNSt6stringE"></span><span id="_CPPv2NK9metatomic6System5pairsERKNSt6stringE"></span><span id="metatomic::System::pairs__ssCRC"></span><span class="target" id="classmetatomic_1_1_system_1a0f1e6acba456dc27d1a556f43efa98e5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">metatensor</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/cxx/block.html#_CPPv4N10metatensor11TensorBlockE" title="(in metatensor)"><span class="n"><span class="pre">TensorBlock</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pairs</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">options_json</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System5pairsERKNSt6stringE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get a previously stored pair list matching the given <code class="docutils literal notranslate"><span class="pre">options_json</span></code>.</p>
+<p>The returned block is a non-owning view into data owned by this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>, and is only valid for as long as this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is alive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>options_json</strong> – JSON-serialized <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options"><span class="std std-ref"><span class="pre">PairListOptions</span></span></a></code> identifying the pair list to retrieve </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System11known_pairsEv">
+<span id="_CPPv3NK9metatomic6System11known_pairsEv"></span><span id="_CPPv2NK9metatomic6System11known_pairsEv"></span><span id="metatomic::System::known_pairsC"></span><span class="target" id="classmetatomic_1_1_system_1af257a179534f2360c569aaa7a05304c0"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptionsE" title="metatomic::PairListOptions"><span class="n"><span class="pre">PairListOptions</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">known_pairs</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System11known_pairsEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the options of all pair lists registered with this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code></p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System16known_pairs_jsonEv">
+<span id="_CPPv3NK9metatomic6System16known_pairs_jsonEv"></span><span id="_CPPv2NK9metatomic6System16known_pairs_jsonEv"></span><span id="metatomic::System::known_pairs_jsonC"></span><span class="target" id="classmetatomic_1_1_system_1a791437e0c7fe4c3355325289b6afb4dc"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">known_pairs_json</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System16known_pairs_jsonEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the options of all pair lists registered with this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>, as a JSON-serialized array of <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options"><span class="std std-ref"><span class="pre">PairListOptions</span></span></a></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6System15add_custom_dataERKNSt6stringEN10metatensor9TensorMapE">
+<span id="_CPPv3N9metatomic6System15add_custom_dataERKNSt6stringEN10metatensor9TensorMapE"></span><span id="_CPPv2N9metatomic6System15add_custom_dataERKNSt6stringEN10metatensor9TensorMapE"></span><span id="metatomic::System::add_custom_data__ssCR.metatensor::TensorMap"></span><span class="target" id="classmetatomic_1_1_system_1abac0c37d5e36984c97bdf4a61a85689d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_custom_data</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="n"><span class="pre">metatensor</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/cxx/tensor.html#_CPPv4N10metatensor9TensorMapE" title="(in metatensor)"><span class="n"><span class="pre">TensorMap</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic6System15add_custom_dataERKNSt6stringEN10metatensor9TensorMapE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Add custom data to this system, stored under the given <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
+<p>Ownership of <code class="docutils literal notranslate"><span class="pre">data</span></code> is transferred to this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>.</p>
+<p>All the work producing the data of <code class="docutils literal notranslate"><span class="pre">data</span></code> (for example on a CUDA stream or a Metal command queue) must be complete before calling this function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – name used to identify the custom data </p></li>
+<li><p><strong>data</strong> – custom data, stored as a metatensor tensor map </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System11custom_dataERKNSt6stringE">
+<span id="_CPPv3NK9metatomic6System11custom_dataERKNSt6stringE"></span><span id="_CPPv2NK9metatomic6System11custom_dataERKNSt6stringE"></span><span id="metatomic::System::custom_data__ssCRC"></span><span class="target" id="classmetatomic_1_1_system_1a85edb77225916ab7b963ba71b4be31fe"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">metatensor</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/cxx/tensor.html#_CPPv4N10metatensor9TensorMapE" title="(in metatensor)"><span class="n"><span class="pre">TensorMap</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">custom_data</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System11custom_dataERKNSt6stringE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the custom data previously stored under the given <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
+<p>The returned tensor map is a non-owning view into data owned by this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>, and is only valid for as long as this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is alive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> – name of the custom data to retrieve </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic6System17known_custom_dataEv">
+<span id="_CPPv3NK9metatomic6System17known_custom_dataEv"></span><span id="_CPPv2NK9metatomic6System17known_custom_dataEv"></span><span id="metatomic::System::known_custom_dataC"></span><span class="target" id="classmetatomic_1_1_system_1a5db41e6558a193c0791925811560fec3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">known_custom_data</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic6System17known_custom_dataEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the names of all custom data registered with this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code></p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NR9metatomic6System15as_mta_system_tEv">
+<span id="_CPPv3NR9metatomic6System15as_mta_system_tEv"></span><span id="_CPPv2NR9metatomic6System15as_mta_system_tEv"></span><span id="metatomic::System::as_mta_system_tR"></span><span class="target" id="classmetatomic_1_1_system_1a14334fa242cfea0190052ef21e73123b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">mta_system_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">as_mta_system_t</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><a class="headerlink" href="#_CPPv4NR9metatomic6System15as_mta_system_tEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the raw <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code> pointer backing this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>.</p>
+<p>The <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> keeps ownership of the pointer, which is only valid for as long as this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is alive. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NKR9metatomic6System15as_mta_system_tEv">
+<span id="_CPPv3NKR9metatomic6System15as_mta_system_tEv"></span><span id="_CPPv2NKR9metatomic6System15as_mta_system_tEv"></span><span id="metatomic::System::as_mta_system_tCR"></span><span class="target" id="classmetatomic_1_1_system_1a6c9888a04e1ed25e38df13eb06abff86"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">mta_system_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">as_mta_system_t</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><a class="headerlink" href="#_CPPv4NKR9metatomic6System15as_mta_system_tEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the raw <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code> pointer backing this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code>.</p>
+<p>The <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> keeps ownership of the pointer, which is only valid for as long as this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is alive. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NO9metatomic6System15as_mta_system_tEv">
+<span id="_CPPv3NO9metatomic6System15as_mta_system_tEv"></span><span id="_CPPv2NO9metatomic6System15as_mta_system_tEv"></span><span id="metatomic::System::as_mta_system_tO"></span><span class="target" id="classmetatomic_1_1_system_1a099c273db8bcb45ef31ae978255bdd4f"></span><span class="n"><span class="pre">mta_system_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">as_mta_system_t</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4NO9metatomic6System15as_mta_system_tEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Getting the raw pointer from a temporary <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is forbidden, as it would immediately dangle. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6System7releaseEv">
+<span id="_CPPv3N9metatomic6System7releaseEv"></span><span id="_CPPv2N9metatomic6System7releaseEv"></span><span id="metatomic::System::release"></span><span class="target" id="classmetatomic_1_1_system_1aae969cf6d9dcea21fa97ecacb4f214a2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">mta_system_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">release</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic6System7releaseEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Release the raw <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code> pointer from this <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> without freeing it, transferring ownership back to the caller. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6System15unsafe_from_ptrEP12mta_system_t">
+<span id="_CPPv3N9metatomic6System15unsafe_from_ptrEP12mta_system_t"></span><span id="_CPPv2N9metatomic6System15unsafe_from_ptrEP12mta_system_t"></span><span id="metatomic::System::unsafe_from_ptr__mta_system_tP"></span><span class="target" id="classmetatomic_1_1_system_1afe1f3861558ab47136e102a39fc820f5"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unsafe_from_ptr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mta_system_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic6System15unsafe_from_ptrEP12mta_system_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Create an owning <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> from a raw <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code> pointer, taking ownership of it. The system will be freed when the <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is destroyed.</p>
+<p>This is an advanced function, and the caller is responsible for ensuring that <code class="docutils literal notranslate"><span class="pre">system</span></code> was allocated by the C API and is not used anywhere else. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic6System20unsafe_view_from_ptrEPK12mta_system_t">
+<span id="_CPPv3N9metatomic6System20unsafe_view_from_ptrEPK12mta_system_t"></span><span id="_CPPv2N9metatomic6System20unsafe_view_from_ptrEPK12mta_system_t"></span><span id="metatomic::System::unsafe_view_from_ptr__mta_system_tCP"></span><span class="target" id="classmetatomic_1_1_system_1abd4d246c3bf8bd220af2ff7c1ae89ad9"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unsafe_view_from_ptr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">mta_system_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic6System20unsafe_view_from_ptrEPK12mta_system_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Create a non-owning <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> view from a raw <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code> pointer. The system will <em>not</em> be freed when the <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_system"><span class="std std-ref"><span class="pre">System</span></span></a></code> is destroyed, and must outlive it.</p>
+<p>This is an advanced function, mainly useful to wrap the systems given to a model by the runtime. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptionsE">
+<span id="_CPPv3N9metatomic15PairListOptionsE"></span><span id="_CPPv2N9metatomic15PairListOptionsE"></span><span id="metatomic::PairListOptions"></span><span class="target" id="classmetatomic_1_1_pair_list_options"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PairListOptions</span></span></span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptionsE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Options for the calculation of a pair list (neighbor list) </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic15PairListOptions6cutoffEv">
+<span id="_CPPv3NK9metatomic15PairListOptions6cutoffEv"></span><span id="_CPPv2NK9metatomic15PairListOptions6cutoffEv"></span><span id="metatomic::PairListOptions::cutoffC"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1a0cfd53d15166ff527d5a5b612ace9b1a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cutoff</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic15PairListOptions6cutoffEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the cutoff radius for this pair list. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic15PairListOptions9full_listEv">
+<span id="_CPPv3NK9metatomic15PairListOptions9full_listEv"></span><span id="_CPPv2NK9metatomic15PairListOptions9full_listEv"></span><span id="metatomic::PairListOptions::full_listC"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1a35746e6c8ef2a54ab986efeacc6ced70"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">full_list</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic15PairListOptions9full_listEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get whether this pair list is a full list. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic15PairListOptions6strictEv">
+<span id="_CPPv3NK9metatomic15PairListOptions6strictEv"></span><span id="_CPPv2NK9metatomic15PairListOptions6strictEv"></span><span id="metatomic::PairListOptions::strictC"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1a61d629ca6247078e4913eac751ca2135"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">strict</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic15PairListOptions6strictEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get whether this pair list is strict. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic15PairListOptions12requested_byEv">
+<span id="_CPPv3NK9metatomic15PairListOptions12requested_byEv"></span><span id="_CPPv2NK9metatomic15PairListOptions12requested_byEv"></span><span id="metatomic::PairListOptions::requested_byC"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1ae76c32265f4c69d8ea8928b6677f50d0"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">requested_by</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic15PairListOptions12requested_byEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the list of strings describing who requested this pair list. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions10set_cutoffEd">
+<span id="_CPPv3N9metatomic15PairListOptions10set_cutoffEd"></span><span id="_CPPv2N9metatomic15PairListOptions10set_cutoffEd"></span><span id="metatomic::PairListOptions::set_cutoff__double"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1a8e2e2213bfcd00780f3beb25e7a061b7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_cutoff</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions10set_cutoffEd" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Set the cutoff radius for this pair list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">metatomic</span><span class="p">::</span><a class="reference internal" href="misc.html#_CPPv4N9metatomic5ErrorE" title="metatomic::Error"><span class="n">Error</span></a></span></span> – if the value is not a finite positive number. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions13set_full_listEb">
+<span id="_CPPv3N9metatomic15PairListOptions13set_full_listEb"></span><span id="_CPPv2N9metatomic15PairListOptions13set_full_listEb"></span><span id="metatomic::PairListOptions::set_full_list__b"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1a5d841f82687b1cf22d57732df7c67cc4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_full_list</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions13set_full_listEb" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Set whether this pair list is a full list. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions10set_strictEb">
+<span id="_CPPv3N9metatomic15PairListOptions10set_strictEb"></span><span id="_CPPv2N9metatomic15PairListOptions10set_strictEb"></span><span id="metatomic::PairListOptions::set_strict__b"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1af0949d0153aef5638f006871fa454bac"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_strict</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions10set_strictEb" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Set whether this pair list is strict. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions16set_requested_byENSt6vectorINSt6stringEEE">
+<span id="_CPPv3N9metatomic15PairListOptions16set_requested_byENSt6vectorINSt6stringEEE"></span><span id="_CPPv2N9metatomic15PairListOptions16set_requested_byENSt6vectorINSt6stringEEE"></span><span id="metatomic::PairListOptions::set_requested_by__std::vector:ss:"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1a4a4cfacb8a68fcf5e31d3a2706c5a658"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_requested_by</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions16set_requested_byENSt6vectorINSt6stringEEE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Set the list of strings describing who requested this pair list.</p>
+<p>Empty strings and duplicates are ignored, keeping first-seen order. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions11add_requestENSt6stringE">
+<span id="_CPPv3N9metatomic15PairListOptions11add_requestENSt6stringE"></span><span id="_CPPv2N9metatomic15PairListOptions11add_requestENSt6stringE"></span><span id="metatomic::PairListOptions::add_request__ss"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1a38d1ef31bd6f0d389c099dc3962d0cae"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_request</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">request</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions11add_requestENSt6stringE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Register a new request for these <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options"><span class="std std-ref"><span class="pre">PairListOptions</span></span></a></code>, adding <code class="docutils literal notranslate"><span class="pre">request</span></code> to <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options_1ae76c32265f4c69d8ea8928b6677f50d0"><span class="std std-ref"><span class="pre">requested_by()</span></span></a></code>. Empty strings and duplicates are ignored. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic15PairListOptionseqERK15PairListOptions">
+<span id="_CPPv3NK9metatomic15PairListOptionseqERK15PairListOptions"></span><span id="_CPPv2NK9metatomic15PairListOptionseqERK15PairListOptions"></span><span id="metatomic::PairListOptions::eq-operator__PairListOptionsCRC"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1a2d3d9421ddb9517204a9f75d41d1979e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptionsE" title="metatomic::PairListOptions"><span class="n"><span class="pre">PairListOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic15PairListOptionseqERK15PairListOptions" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Check if two <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options"><span class="std std-ref"><span class="pre">PairListOptions</span></span></a></code> are equal.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">requested_by</span></code> list is ignored when checking for equality. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK9metatomic15PairListOptionsneERK15PairListOptions">
+<span id="_CPPv3NK9metatomic15PairListOptionsneERK15PairListOptions"></span><span id="_CPPv2NK9metatomic15PairListOptionsneERK15PairListOptions"></span><span id="metatomic::PairListOptions::neq-operator__PairListOptionsCRC"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1a9a8d83675bb8c4cc3adf8991b9723bc4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">!=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptionsE" title="metatomic::PairListOptions"><span class="n"><span class="pre">PairListOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK9metatomic15PairListOptionsneERK15PairListOptions" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Check if two <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options"><span class="std std-ref"><span class="pre">PairListOptions</span></span></a></code> are different.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">requested_by</span></code> list is ignored when checking for equality. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions7builderEv">
+<span id="_CPPv3N9metatomic15PairListOptions7builderEv"></span><span id="_CPPv2N9metatomic15PairListOptions7builderEv"></span><span id="metatomic::PairListOptions::builder"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1abe8c3df17f5919eb1ac214d38ded511f"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7BuilderE" title="metatomic::PairListOptions::Builder"><span class="n"><span class="pre">Builder</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">builder</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions7builderEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Create a new <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options_1_1_builder"><span class="std std-ref"><span class="pre">Builder</span></span></a></code> for <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options"><span class="std std-ref"><span class="pre">PairListOptions</span></span></a></code>. </p>
+</dd></dl>
+
+</div>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions7BuilderE">
+<span id="_CPPv3N9metatomic15PairListOptions7BuilderE"></span><span id="_CPPv2N9metatomic15PairListOptions7BuilderE"></span><span id="metatomic::PairListOptions::Builder"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1_1_builder"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Builder</span></span></span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions7BuilderE" title="Link to this definition">¶</a><br /></dt>
+<dd><p><a class="reference internal" href="#classmetatomic_1_1_pair_list_options_1_1_builder"><span class="std std-ref">Builder</span></a> for <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options"><span class="std std-ref"><span class="pre">PairListOptions</span></span></a></code>.</p>
+<p>Use <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options_1abe8c3df17f5919eb1ac214d38ded511f"><span class="std std-ref"><span class="pre">PairListOptions::builder()</span></span></a></code> to create a new builder, set the required fields via the setters, and call <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options_1_1_builder_1a5a9a53b7cc6b6c0e9ca7cde746e05f88"><span class="std std-ref"><span class="pre">build()</span></span></a></code> to obtain a fully-initialized <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options"><span class="std std-ref"><span class="pre">PairListOptions</span></span></a></code>. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions7Builder6cutoffEd">
+<span id="_CPPv3N9metatomic15PairListOptions7Builder6cutoffEd"></span><span id="_CPPv2N9metatomic15PairListOptions7Builder6cutoffEd"></span><span id="metatomic::PairListOptions::Builder::cutoff__double"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1_1_builder_1ad0fde27f0ba2305dc21f2e7b9495d034"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7BuilderE" title="metatomic::PairListOptions::Builder"><span class="n"><span class="pre">Builder</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">cutoff</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions7Builder6cutoffEd" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Set the cutoff radius for this pair list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">metatomic</span><span class="p">::</span><a class="reference internal" href="misc.html#_CPPv4N9metatomic5ErrorE" title="metatomic::Error"><span class="n">Error</span></a></span></span> – if the value is not a finite positive number. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions7Builder9full_listEb">
+<span id="_CPPv3N9metatomic15PairListOptions7Builder9full_listEb"></span><span id="_CPPv2N9metatomic15PairListOptions7Builder9full_listEb"></span><span id="metatomic::PairListOptions::Builder::full_list__b"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1_1_builder_1a3711146a200413ecb4ab2839bd3d2486"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7BuilderE" title="metatomic::PairListOptions::Builder"><span class="n"><span class="pre">Builder</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">full_list</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions7Builder9full_listEb" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Set whether this pair list is a full list. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions7Builder6strictEb">
+<span id="_CPPv3N9metatomic15PairListOptions7Builder6strictEb"></span><span id="_CPPv2N9metatomic15PairListOptions7Builder6strictEb"></span><span id="metatomic::PairListOptions::Builder::strict__b"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1_1_builder_1af150c1ac5ef0bd881db36983d0fc5b67"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7BuilderE" title="metatomic::PairListOptions::Builder"><span class="n"><span class="pre">Builder</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">strict</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions7Builder6strictEb" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Set whether this pair list is strict. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions7Builder12requested_byENSt6vectorINSt6stringEEE">
+<span id="_CPPv3N9metatomic15PairListOptions7Builder12requested_byENSt6vectorINSt6stringEEE"></span><span id="_CPPv2N9metatomic15PairListOptions7Builder12requested_byENSt6vectorINSt6stringEEE"></span><span id="metatomic::PairListOptions::Builder::requested_by__std::vector:ss:"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1_1_builder_1a76fbf17eab0cc4fa3f5e408b8ec769d5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7BuilderE" title="metatomic::PairListOptions::Builder"><span class="n"><span class="pre">Builder</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">requested_by</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions7Builder12requested_byENSt6vectorINSt6stringEEE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Set the list of strings describing who requested this pair list.</p>
+<p>Empty strings and duplicates are ignored, keeping first-seen order. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions7Builder11add_requestENSt6stringE">
+<span id="_CPPv3N9metatomic15PairListOptions7Builder11add_requestENSt6stringE"></span><span id="_CPPv2N9metatomic15PairListOptions7Builder11add_requestENSt6stringE"></span><span id="metatomic::PairListOptions::Builder::add_request__ss"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1_1_builder_1a8457341d0fdf190bf5b758aaba79f9fb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7BuilderE" title="metatomic::PairListOptions::Builder"><span class="n"><span class="pre">Builder</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">add_request</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">request</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions7Builder11add_requestENSt6stringE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Add a request to the <code class="docutils literal notranslate"><span class="pre">requested_by</span></code> list.</p>
+<p>Empty strings and duplicates are ignored, keeping first-seen order. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic15PairListOptions7Builder5buildEv">
+<span id="_CPPv3N9metatomic15PairListOptions7Builder5buildEv"></span><span id="_CPPv2N9metatomic15PairListOptions7Builder5buildEv"></span><span id="metatomic::PairListOptions::Builder::build"></span><span class="target" id="classmetatomic_1_1_pair_list_options_1_1_builder_1a5a9a53b7cc6b6c0e9ca7cde746e05f88"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptionsE" title="metatomic::PairListOptions"><span class="n"><span class="pre">PairListOptions</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">build</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic15PairListOptions7Builder5buildEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Build a fully-initialized <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options"><span class="std std-ref"><span class="pre">PairListOptions</span></span></a></code>.</p>
+<p>
+This moves the builder’s fields; calling <code class="docutils literal notranslate"><a class="reference internal" href="#classmetatomic_1_1_pair_list_options_1_1_builder_1a5a9a53b7cc6b6c0e9ca7cde746e05f88"><span class="std std-ref"><span class="pre">build()</span></span></a></code> a second time produces an object with moved-from values. Builders are intended as one-shot temporaries. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">metatomic</span><span class="p">::</span><a class="reference internal" href="misc.html#_CPPv4N9metatomic5ErrorE" title="metatomic::Error"><span class="n">Error</span></a></span></span> – if <code class="docutils literal notranslate"><span class="pre">cutoff</span></code> or <code class="docutils literal notranslate"><span class="pre">full_list</span></code> has not been set.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<section id="serialization">
+<h2>Serialization<a class="headerlink" href="#serialization" title="Link to this heading">¶</a></h2>
+<p>Systems can be saved to a file or serialized into an in-memory byte buffer.
+Loading a system requires an array-creation callback, which allocates the
+arrays of the reconstructed system.</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic2io4saveERKNSt6stringERK6System">
+<span id="_CPPv3N9metatomic2io4saveERKNSt6stringERK6System"></span><span id="_CPPv2N9metatomic2io4saveERKNSt6stringERK6System"></span><span id="metatomic::io::save__ssCR.SystemCR"></span><span class="target" id="io_8hpp_1aa1160bedfa1245ee31e9e41762781db6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">metatomic</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">io</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">save</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">path</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">system</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic2io4saveERKNSt6stringERK6System" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Save a system to a file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – path of the file to create or overwrite </p></li>
+<li><p><strong>system</strong> – system to serialize </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN9metatomic2io11save_bufferE6BufferRK6System">
+<span id="_CPPv3I0EN9metatomic2io11save_bufferERK6System"></span><span id="_CPPv2I0EN9metatomic2io11save_bufferERK6System"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Buffer</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="io_8hpp_1a71f4c45d3f1fbb5eb6e450bccfafd86b"></span><a class="reference internal" href="#_CPPv4I0EN9metatomic2io11save_bufferE6BufferRK6System" title="metatomic::io::save_buffer::Buffer"><span class="n"><span class="pre">Buffer</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">metatomic</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">io</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">save_buffer</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">system</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN9metatomic2io11save_bufferE6BufferRK6System" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Serialize a system into a byte container.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Buffer</span></code> must be constructible from a pair of iterators over bytes. The serialization is performed using a <code class="docutils literal notranslate"><span class="pre">std::vector&lt;uint8_t&gt;</span></code> and copied into the requested container type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Buffer</strong> – byte-container type, such as <code class="docutils literal notranslate"><span class="pre">std::vector&lt;uint8_t&gt;</span></code></p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>system</strong> – system to serialize </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>serialized system data </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic2io4loadERKNSt6stringE27mts_create_array_callback_t">
+<span id="_CPPv3N9metatomic2io4loadERKNSt6stringE27mts_create_array_callback_t"></span><span id="_CPPv2N9metatomic2io4loadERKNSt6stringE27mts_create_array_callback_t"></span><span id="metatomic::io::load__ssCR.mts_create_array_callback_t"></span><span class="target" id="io_8hpp_1a17eb025a029348b046d2783c1be06d97"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">metatomic</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">io</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">load</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">path</span></span>, <span class="n"><span class="pre">mts_create_array_callback_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">create_array</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">metatensor</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">details</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/cxx/misc.html#_CPPv4N10metatensor7details20default_create_arrayEPK9uintptr_t9uintptr_t10DLDataTypeP11mts_array_t" title="(in metatensor)"><span class="n"><span class="pre">default_create_array</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic2io4loadERKNSt6stringE27mts_create_array_callback_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Load a system from a file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – path of the serialized system file </p></li>
+<li><p><strong>create_array</strong> – callback used to create arrays during deserialization </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>reconstructed system </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N9metatomic2io11load_bufferEPK7uint8_t9uintptr_t27mts_create_array_callback_t">
+<span id="_CPPv3N9metatomic2io11load_bufferEPK7uint8_t9uintptr_t27mts_create_array_callback_t"></span><span id="_CPPv2N9metatomic2io11load_bufferEPK7uint8_t9uintptr_t27mts_create_array_callback_t"></span><span id="metatomic::io::load_buffer__uint8_tCP.uintptr_t.mts_create_array_callback_t"></span><span class="target" id="io_8hpp_1a787045c95ced8d102aa80da159d7c75a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">metatomic</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">io</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">load_buffer</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">buffer</span></span>, <span class="n"><span class="pre">uintptr_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">buffer_count</span></span>, <span class="n"><span class="pre">mts_create_array_callback_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">create_array</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">metatensor</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">details</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/cxx/misc.html#_CPPv4N10metatensor7details20default_create_arrayEPK9uintptr_t9uintptr_t10DLDataTypeP11mts_array_t" title="(in metatensor)"><span class="n"><span class="pre">default_create_array</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N9metatomic2io11load_bufferEPK7uint8_t9uintptr_t27mts_create_array_callback_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Load a system from a contiguous byte buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>buffer</strong> – serialized system data </p></li>
+<li><p><strong>buffer_count</strong> – number of bytes available at <code class="docutils literal notranslate"><span class="pre">buffer</span></code></p></li>
+<li><p><strong>create_array</strong> – callback used to create arrays during deserialization </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>reconstructed system </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN9metatomic2io11load_bufferE6SystemRK6Buffer27mts_create_array_callback_t">
+<span id="_CPPv3I0EN9metatomic2io11load_bufferERK6Buffer27mts_create_array_callback_t"></span><span id="_CPPv2I0EN9metatomic2io11load_bufferERK6Buffer27mts_create_array_callback_t"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Buffer</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="io_8hpp_1ab80922f750a00368a1ceec5bfe8f6b62"></span><a class="reference internal" href="#_CPPv4N9metatomic6SystemE" title="metatomic::System"><span class="n"><span class="pre">System</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">metatomic</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">io</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">load_buffer</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN9metatomic2io11load_bufferE6SystemRK6Buffer27mts_create_array_callback_t" title="metatomic::io::load_buffer::Buffer"><span class="n"><span class="pre">Buffer</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">buffer</span></span>, <span class="n"><span class="pre">mts_create_array_callback_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">create_array</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">metatensor</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">details</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/cxx/misc.html#_CPPv4N10metatensor7details20default_create_arrayEPK9uintptr_t9uintptr_t10DLDataTypeP11mts_array_t" title="(in metatensor)"><span class="n"><span class="pre">default_create_array</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN9metatomic2io11load_bufferE6SystemRK6Buffer27mts_create_array_callback_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Load a system from a byte container.</p>
+<p>The container must provide contiguous storage through <code class="docutils literal notranslate"><span class="pre">data()</span></code> and report its size in bytes through <code class="docutils literal notranslate"><span class="pre">size()</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Buffer</strong> – contiguous byte-container type </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>buffer</strong> – serialized system data </p></li>
+<li><p><strong>create_array</strong> – callback used to create arrays during deserialization </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>reconstructed system </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="model.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Model</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">C++ API reference</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, the metatomic developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">System</a><ul>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6SystemE"><code class="docutils literal notranslate"><span class="pre">metatomic::System</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6System6SystemERKNSt6stringE12DLPackTensor12DLPackTensor12DLPackTensor12DLPackTensor"><code class="docutils literal notranslate"><span class="pre">System()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6System6SystemERK6System"><code class="docutils literal notranslate"><span class="pre">System()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6SystemaSERK6System"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6System6SystemERR6System"><code class="docutils literal notranslate"><span class="pre">System()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6SystemaSERR6System"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System4sizeEv"><code class="docutils literal notranslate"><span class="pre">size()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System11length_unitEv"><code class="docutils literal notranslate"><span class="pre">length_unit()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System5typesEv"><code class="docutils literal notranslate"><span class="pre">types()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System9positionsEv"><code class="docutils literal notranslate"><span class="pre">positions()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System4cellEv"><code class="docutils literal notranslate"><span class="pre">cell()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System3pbcEv"><code class="docutils literal notranslate"><span class="pre">pbc()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6System9add_pairsERK15PairListOptionsN10metatensor11TensorBlockE"><code class="docutils literal notranslate"><span class="pre">add_pairs()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6System9add_pairsERKNSt6stringEN10metatensor11TensorBlockE"><code class="docutils literal notranslate"><span class="pre">add_pairs()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System5pairsERK15PairListOptions"><code class="docutils literal notranslate"><span class="pre">pairs()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System5pairsERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">pairs()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System11known_pairsEv"><code class="docutils literal notranslate"><span class="pre">known_pairs()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System16known_pairs_jsonEv"><code class="docutils literal notranslate"><span class="pre">known_pairs_json()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6System15add_custom_dataERKNSt6stringEN10metatensor9TensorMapE"><code class="docutils literal notranslate"><span class="pre">add_custom_data()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System11custom_dataERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">custom_data()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic6System17known_custom_dataEv"><code class="docutils literal notranslate"><span class="pre">known_custom_data()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NR9metatomic6System15as_mta_system_tEv"><code class="docutils literal notranslate"><span class="pre">as_mta_system_t()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NKR9metatomic6System15as_mta_system_tEv"><code class="docutils literal notranslate"><span class="pre">as_mta_system_t()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NO9metatomic6System15as_mta_system_tEv"><code class="docutils literal notranslate"><span class="pre">as_mta_system_t()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6System7releaseEv"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6System15unsafe_from_ptrEP12mta_system_t"><code class="docutils literal notranslate"><span class="pre">unsafe_from_ptr()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic6System20unsafe_view_from_ptrEPK12mta_system_t"><code class="docutils literal notranslate"><span class="pre">unsafe_view_from_ptr()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptionsE"><code class="docutils literal notranslate"><span class="pre">metatomic::PairListOptions</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic15PairListOptions6cutoffEv"><code class="docutils literal notranslate"><span class="pre">cutoff()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic15PairListOptions9full_listEv"><code class="docutils literal notranslate"><span class="pre">full_list()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic15PairListOptions6strictEv"><code class="docutils literal notranslate"><span class="pre">strict()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic15PairListOptions12requested_byEv"><code class="docutils literal notranslate"><span class="pre">requested_by()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions10set_cutoffEd"><code class="docutils literal notranslate"><span class="pre">set_cutoff()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions13set_full_listEb"><code class="docutils literal notranslate"><span class="pre">set_full_list()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions10set_strictEb"><code class="docutils literal notranslate"><span class="pre">set_strict()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions16set_requested_byENSt6vectorINSt6stringEEE"><code class="docutils literal notranslate"><span class="pre">set_requested_by()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions11add_requestENSt6stringE"><code class="docutils literal notranslate"><span class="pre">add_request()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic15PairListOptionseqERK15PairListOptions"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK9metatomic15PairListOptionsneERK15PairListOptions"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7builderEv"><code class="docutils literal notranslate"><span class="pre">builder()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7BuilderE"><code class="docutils literal notranslate"><span class="pre">metatomic::PairListOptions::Builder</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7Builder6cutoffEd"><code class="docutils literal notranslate"><span class="pre">cutoff()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7Builder9full_listEb"><code class="docutils literal notranslate"><span class="pre">full_list()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7Builder6strictEb"><code class="docutils literal notranslate"><span class="pre">strict()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7Builder12requested_byENSt6vectorINSt6stringEEE"><code class="docutils literal notranslate"><span class="pre">requested_by()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7Builder11add_requestENSt6stringE"><code class="docutils literal notranslate"><span class="pre">add_request()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic15PairListOptions7Builder5buildEv"><code class="docutils literal notranslate"><span class="pre">build()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#serialization">Serialization</a><ul>
+<li><a class="reference internal" href="#_CPPv4N9metatomic2io4saveERKNSt6stringERK6System"><code class="docutils literal notranslate"><span class="pre">save()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4I0EN9metatomic2io11save_bufferE6BufferRK6System"><code class="docutils literal notranslate"><span class="pre">save_buffer()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic2io4loadERKNSt6stringE27mts_create_array_callback_t"><code class="docutils literal notranslate"><span class="pre">load()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N9metatomic2io11load_bufferEPK7uint8_t9uintptr_t27mts_create_array_callback_t"><code class="docutils literal notranslate"><span class="pre">load_buffer()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4I0EN9metatomic2io11load_bufferE6SystemRK6Buffer27mts_create_array_callback_t"><code class="docutils literal notranslate"><span class="pre">load_buffer()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/js/custom.js?v=4b1677b9"></script>
+    <script data-domain="docs.metatensor.org" defer="defer" src="https://plausible.io/js/script.js"></script>
+    </body>
+</html>

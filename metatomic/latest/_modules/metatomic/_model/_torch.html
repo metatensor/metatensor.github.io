@@ -1,0 +1,1222 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
+        <link rel="canonical" href="https://docs.metatensor.org/metatomic/latest/_modules/metatomic/_model/_torch.html">
+        <link rel="prefetch" href="../../../_static/images/metatomic-horizontal.png" as="image">
+        <link rel="prefetch" href="../../../_static/images/metatomic-horizontal-dark.png" as="image">
+
+    <link rel="shortcut icon" href="../../../_static/metatomic-64.png"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>metatomic._model._torch - Metatomic</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/metatomic.css?v=9065d556" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">Metatomic</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../../_static/images/metatomic-horizontal.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../../_static/images/metatomic-horizontal-dark.png" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../reference/c/index.html">C API reference</a><input aria-label="Toggle navigation of C API reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/c/system.html">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/c/model.html">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/c/plugin.html">Plugin system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/c/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/c/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../reference/cxx/index.html">C++ API reference</a><input aria-label="Toggle navigation of C++ API reference" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cxx/system.html">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cxx/model.html">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cxx/plugin.html">Plugin system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cxx/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/cxx/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../reference/python/index.html">Python API reference</a><input aria-label="Toggle navigation of Python API reference" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/python/system.html">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/python/metadata.html">Metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/python/run-model.html">Executing models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/python/new-model.html">Defining new models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/python/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/python/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../reference/torch/index.html">PyTorch API reference</a><input aria-label="Toggle navigation of PyTorch API reference" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/torch/system.html">Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/torch/metadata.html">Metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/torch/run-model.html">Executing models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/torch/new-model.html">Defining new models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/torch/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/torch/legacy.html">Legacy API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/torch/wrappers.html">Model wrappers</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../reference/torch/o3/index.html">O(3) symmetries</a><input aria-label="Toggle navigation of O(3) symmetries" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../reference/torch/o3/conventions.html">Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../reference/torch/o3/transformations.html">O(3) transformations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../reference/torch/o3/tensors.html">Cartesian and spherical tensors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../reference/torch/o3/symmetrized.html">Symmetrized models</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../reference/torch/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/json-formats.html">JSON data formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/units.html">Units</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../quantities/index.html">Standard quantities</a><input aria-label="Toggle navigation of Standard quantities" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/energy.html">Energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/energy.html#energy-ensemble">Energy ensemble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/energy.html#energy-uncertainty">Energy uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/non_conservative.html">Non-conservative force</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/non_conservative.html#non-conservative-stress">Non-conservative stress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/mass.html">Mass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/position.html">Position</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/momentum.html">Momentum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/velocity.html">Velocity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/charge.html">Charge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/heat_flux.html">Heat Flux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/spin_multiplicity.html">Spin multiplicity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/feature.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quantities/variants.html">Variants</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../engines/index.html">Simulation engines</a><input aria-label="Toggle navigation of Simulation engines" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../engines/ase.html">ASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../engines/chemiscope.html">chemiscope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../engines/eon.html">eOn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../engines/gromacs.html">GROMACS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../engines/ipi.html">i-PI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../engines/lammps.html">LAMMPS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../engines/plumed.html">PLUMED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../engines/torchsim.html">TorchSim</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../examples/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../examples/ase/index.html">ASE tutorials</a><input aria-label="Toggle navigation of ASE tutorials" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../examples/ase/1-md.html">Running Molecular Dynamics with ASE</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../examples/torchsim/index.html">Torch-Sim tutorials</a><input aria-label="Toggle navigation of Torch-Sim tutorials" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../examples/torchsim/1-getting-started.html">Getting started with TorchSim</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../examples/torchsim/2-batched-md.html">Batched simulations with TorchSim</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../examples/c/index.html">C API tutorials</a><input aria-label="Toggle navigation of C API tutorials" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../examples/c/1-create-system.html">Creating <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../examples/c/2-using-system.html">Using <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../examples/c/3-model.html">Defining a custom model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../examples/c/4-plugin.html">Creating a plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../examples/torch/index.html">PyTorch tutorials</a><input aria-label="Toggle navigation of PyTorch tutorials" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../examples/torch/1-export-atomistic-model.html">Exporting a model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../examples/torch/2-model-with-pairs.html">Creating models that use pair lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../examples/torch/3-profiling.html">Profiling your models</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../devdoc/index.html">Developer documentation</a><input aria-label="Toggle navigation of Developer documentation" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../devdoc/get-started.html">Getting started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../devdoc/testing-plugins.html">Testing plugins</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cite.html">Citing metatomic</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for metatomic._model._torch</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">abc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">metatensor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mts</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ctypes_dlpack</span><span class="w"> </span><span class="kn">import</span> <span class="n">DLDeviceType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">metatensor</span><span class="w"> </span><span class="kn">import</span> <span class="n">Labels</span><span class="p">,</span> <span class="n">TensorBlock</span><span class="p">,</span> <span class="n">TensorMap</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._capabilities</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelCapabilities</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._quantity</span><span class="w"> </span><span class="kn">import</span> <span class="n">Quantity</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._system</span><span class="w"> </span><span class="kn">import</span> <span class="n">PairListOptions</span><span class="p">,</span> <span class="n">System</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">stream_synchronize</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+
+<span class="c1"># Standard quantities for which gradients can be computed with autograd. These are the</span>
+<span class="c1"># only standard quantities that can contain gradients.</span>
+<span class="n">_AUTOGRAD_STANDARD_QUANTITIES</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"energy"</span><span class="p">,</span>
+    <span class="s2">"energy_ensemble"</span><span class="p">,</span>
+    <span class="s2">"energy_uncertainty"</span><span class="p">,</span>
+    <span class="s2">"feature"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">_AUTOGRAD_GRADIENTS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"positions"</span><span class="p">,</span> <span class="s2">"strain"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_wrap_method</span><span class="p">(</span><span class="n">implementation</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Wrap the ``implementation`` of method ``name`` to add the behavior defined in the</span>
+<span class="sd">    corresponding ``TorchModel._&lt;name&gt;_wrapper`` function.</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">implementation</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">wrapper</span><span class="p">:</span>
+            <span class="c1"># this wrapper was called through `super().&lt;name&gt;()` in a subclass, only</span>
+            <span class="c1"># run the implementation and let the subclass wrapper add the behavior</span>
+            <span class="k">return</span> <span class="n">implementation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+
+        <span class="n">add_behavior</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">TorchModel</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_wrapper"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">add_behavior</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">implementation</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">TorchModel</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Base class for PyTorch-based atomistic models.</span>
+
+<span class="sd">    This class provides a convenient way to implement models that use PyTorch for their</span>
+<span class="sd">    computations. It is also a :py:class:`torch.nn.Module`, so parameters, buffers and</span>
+<span class="sd">    sub-modules can be registered as usual.</span>
+
+<span class="sd">    Subclasses should implement the typical :py:class:`torch.nn.Module`'s</span>
+<span class="sd">    :py:meth:`forward` instead of :py:meth:`BaseModel.execute_inner` from</span>
+<span class="sd">    :py:class:`BaseModel`. The :py:meth:`execute_inner` method is implemented by</span>
+<span class="sd">    :py:class:`TorchModel` to handle gradients with autograd.</span>
+
+<span class="sd">    Compared to :py:class:`BaseModel`, this class:</span>
+
+<span class="sd">    - sets the :py:attr:`System.arrays_backend` to ``"torch"`` before calling</span>
+<span class="sd">      :py:meth:`forward`, ensuring that the system's data will be accessible as</span>
+<span class="sd">      :py:class:`torch.Tensor`;</span>
+<span class="sd">    - uses automatic differentiation to compute the gradients with respect to</span>
+<span class="sd">      ``"positions"`` and ``"strain"`` of outputs with ``sample_kind="system"``, unless</span>
+<span class="sd">      the model already declares these gradients in its :py:meth:`capabilities`. This is</span>
+<span class="sd">      done for :ref:`standard quantities &lt;standard-quantities&gt;` which support gradients,</span>
+<span class="sd">      and for any custom quantity with ``sample_kind="system"``. The gradients computed</span>
+<span class="sd">      with autograd are automatically added to the capabilities of the model. For these</span>
+<span class="sd">      gradients to be correct, the outputs must be computed from</span>
+<span class="sd">      :py:attr:`System.positions`, :py:attr:`System.cell` and the pair vectors in</span>
+<span class="sd">      :py:meth:`System.pairs`.</span>
+<span class="sd">    - collects the pair lists and additional inputs requested by all the sub-modules of</span>
+<span class="sd">      this model in :py:meth:`requested_pair_lists` and :py:meth:`requested_inputs`. Any</span>
+<span class="sd">      sub-module defining a ``requested_pair_lists()`` or ``requested_inputs()`` method</span>
+<span class="sd">      will be included, and duplicated requests will be merged together.</span>
+
+<span class="sd">    .. warning::</span>
+
+<span class="sd">        This class does not support :py:func:`torch.jit.script` or</span>
+<span class="sd">        :py:func:`torch.compile` at the top level, only eager PyTorch. It is still</span>
+<span class="sd">        possible to script or compile sub-modules of the model:</span>
+
+<span class="sd">        .. code-block:: python</span>
+
+<span class="sd">            class MyScriptedModel(TorchModel):</span>
+<span class="sd">                def __init__(self):</span>
+<span class="sd">                    super().__init__()</span>
+<span class="sd">                    self.submodule = torch.jit.script(MySubModule())</span>
+
+<span class="sd">                def forward(self, systems, outputs, selected_atoms):</span>
+<span class="sd">                    ...</span>
+<span class="sd">                    self.submodule(...)</span>
+<span class="sd">                    ...</span>
+
+
+<span class="sd">            @torch.compile(dynamic=True)</span>
+<span class="sd">            def compiled_function(positions, cell, pair_vectors, pair_samples):</span>
+<span class="sd">                pass</span>
+
+
+<span class="sd">            class MyCompiledModel(TorchModel):</span>
+<span class="sd">                def __init__(self):</span>
+<span class="sd">                    super().__init__()</span>
+
+<span class="sd">                def forward(self, systems, outputs, selected_atoms):</span>
+<span class="sd">                    ...</span>
+<span class="sd">                    compiled_function(...)</span>
+<span class="sd">                    ...</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__init_subclass__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Wrap the methods defined by the subclass to add the behavior of</span>
+<span class="sd">        :py:class:`TorchModel` on top of them.</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="s2">"execute_inner"</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> can not override execute_inner(), since it is "</span>
+                <span class="s2">"defined by TorchModel. Implement forward() instead"</span>
+            <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"capabilities"</span><span class="p">,</span> <span class="s2">"requested_pair_lists"</span><span class="p">,</span> <span class="s2">"requested_inputs"</span><span class="p">):</span>
+            <span class="n">implementation</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">implementation</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># this specific subclass does not override this method, it will use the</span>
+                <span class="c1"># one from the parent. @abc.abstractmethod will make sure everything</span>
+                <span class="c1"># is available at instantiation time.</span>
+                <span class="k">continue</span>
+
+            <span class="nb">setattr</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"_raw_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">implementation</span><span class="p">)</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">_wrap_method</span><span class="p">(</span><span class="n">implementation</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_raw_requested_pair_lists</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">requested_outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Quantity</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PairListOptions</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        List the pair lists (neighbor lists) this model needs as input when computing</span>
+<span class="sd">        the requested outputs.</span>
+
+<span class="sd">        This method should be overridden by subclasses to specify the pair lists that</span>
+<span class="sd">        the model requires. By default, it returns an empty list, indicating that no</span>
+<span class="sd">        pair lists are needed.</span>
+
+<span class="sd">        The pair lists requested by any sub-module of this model (any</span>
+<span class="sd">        :py:class:`torch.nn.Module` with a ``requested_pair_lists()`` method) are</span>
+<span class="sd">        automatically added to the ones returned by the implementation in the subclass.</span>
+
+<span class="sd">        :param requested_outputs: outputs the model will compute. As for</span>
+<span class="sd">            :py:meth:`forward`, the gradients computed with autograd are removed from</span>
+<span class="sd">            these requests.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">[]</span>
+
+    <span class="n">requested_pair_lists</span> <span class="o">=</span> <span class="n">_wrap_method</span><span class="p">(</span>
+        <span class="n">_raw_requested_pair_lists</span><span class="p">,</span> <span class="s2">"requested_pair_lists"</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_raw_requested_inputs</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">requested_outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Quantity</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Quantity</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        List the additional per-system inputs this model needs when computing the</span>
+<span class="sd">        requested outputs.</span>
+
+<span class="sd">        This method should be overridden by subclasses to specify any additional</span>
+<span class="sd">        per-system inputs that the model requires. By default, it returns an empty list,</span>
+<span class="sd">        indicating that no additional inputs are needed.</span>
+
+<span class="sd">        The inputs requested by any sub-module of this model (any</span>
+<span class="sd">        :py:class:`torch.nn.Module` with a ``requested_inputs()`` method) are</span>
+<span class="sd">        automatically added to the ones returned by the implementation in the subclass.</span>
+
+<span class="sd">        :param requested_outputs: outputs the model will compute. As for</span>
+<span class="sd">            :py:meth:`forward`, the gradients computed with autograd are removed from</span>
+<span class="sd">            these requests.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">[]</span>
+
+    <span class="n">requested_inputs</span> <span class="o">=</span> <span class="n">_wrap_method</span><span class="p">(</span><span class="n">_raw_requested_inputs</span><span class="p">,</span> <span class="s2">"requested_inputs"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="TorchModel.forward">
+<a class="viewcode-back" href="../../../reference/python/new-model.html#metatomic.TorchModel.forward">[docs]</a>
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">systems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">System</span><span class="p">],</span>
+        <span class="n">selected_atoms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Labels</span><span class="p">],</span>
+        <span class="n">outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Quantity</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">TensorMap</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Run the model and compute the requested outputs.</span>
+
+<span class="sd">        :param systems: systems to run the model on, with their</span>
+<span class="sd">            :py:attr:`System.arrays_backend` set to ``"torch"``</span>
+<span class="sd">        :param outputs: outputs the model should compute. The gradients computed with</span>
+<span class="sd">            autograd are removed from these requests.</span>
+<span class="sd">        :param selected_atoms: optional selection of atoms to compute outputs for, or</span>
+<span class="sd">            ``None`` to use all atoms</span>
+<span class="sd">        :return: the computed outputs, one :py:class:`metatensor.TensorMap` per</span>
+<span class="sd">            requested output, in the same order</span>
+
+<span class="sd">        When running on CUDA, :py:meth:`forward` is called with the stream given to</span>
+<span class="sd">        :py:func:`execute_model` set as the current torch stream. The model should</span>
+<span class="sd">        submit all its work to this stream. By default, torch operations use the current</span>
+<span class="sd">        stream, so most models don't need to do anything specific. If a model wants to</span>
+<span class="sd">        use other streams (i.e. use ``with torch.cuda.stream(...)``), it should make</span>
+<span class="sd">        these streams wait for the current one before using the systems' data, and make</span>
+<span class="sd">        the current stream wait for them before returning.</span>
+<span class="sd">        """</span></div>
+
+
+<div class="viewcode-block" id="TorchModel.execute_inner">
+<a class="viewcode-back" href="../../../reference/python/new-model.html#metatomic.TorchModel.execute_inner">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute_inner</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">systems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">System</span><span class="p">],</span>
+        <span class="n">selected_atoms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Labels</span><span class="p">],</span>
+        <span class="n">requested_outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Quantity</span><span class="p">],</span>
+        <span class="n">stream</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">TensorMap</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Run the model by calling :py:meth:`forward`, and compute the gradients that</span>
+<span class="sd">        the model does not compute explicitly with autograd.</span>
+
+<span class="sd">        This method should not be called directly, use :py:func:`execute_model`</span>
+<span class="sd">        instead. It should also not be overridden by subclasses.</span>
+<span class="sd">        """</span>
+        <span class="n">inner_outputs</span><span class="p">,</span> <span class="n">autograd_gradients</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_split_gradients</span><span class="p">(</span><span class="n">requested_outputs</span><span class="p">)</span>
+        <span class="n">all_gradients</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">g</span> <span class="k">for</span> <span class="n">gradients</span> <span class="ow">in</span> <span class="n">autograd_gradients</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">gradients</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">systems</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">systems</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">arrays_backend</span> <span class="o">=</span> <span class="s2">"torch"</span>
+            <span class="n">device</span> <span class="o">=</span> <span class="n">systems</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">device</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cpu"</span><span class="p">)</span>
+
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">enable_grad</span><span class="p">(),</span> <span class="n">_run_with_stream</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">stream</span><span class="p">):</span>
+            <span class="n">torch_systems</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">autograd_inputs</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">system</span> <span class="ow">in</span> <span class="n">systems</span><span class="p">:</span>
+                <span class="n">torch_system</span><span class="p">,</span> <span class="n">inputs</span> <span class="o">=</span> <span class="n">_torch_system</span><span class="p">(</span><span class="n">system</span><span class="p">,</span> <span class="n">all_gradients</span><span class="p">)</span>
+                <span class="n">torch_systems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch_system</span><span class="p">)</span>
+                <span class="n">autograd_inputs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
+
+            <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="p">(</span><span class="n">torch_systems</span><span class="p">,</span> <span class="n">selected_atoms</span><span class="p">,</span> <span class="n">inner_outputs</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span>
+                <span class="n">requested_outputs</span>
+            <span class="p">):</span>
+                <span class="c1"># let the caller report the error</span>
+                <span class="k">return</span> <span class="n">outputs</span>
+
+            <span class="n">backward_calls</span> <span class="o">=</span> <span class="n">_BackwardCalls</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">autograd_gradients</span><span class="p">)</span>
+            <span class="k">return</span> <span class="p">[</span>
+                <span class="n">_finalize_output</span><span class="p">(</span>
+                    <span class="n">output</span><span class="p">,</span> <span class="n">gradients</span><span class="p">,</span> <span class="n">torch_systems</span><span class="p">,</span> <span class="n">autograd_inputs</span><span class="p">,</span> <span class="n">backward_calls</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">output</span><span class="p">,</span> <span class="n">gradients</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">autograd_gradients</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="p">]</span></div>
+
+
+    <span class="c1">### ============================================================================ ###</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_split_gradients</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">requested_outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Quantity</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Quantity</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Split the gradients in ``requested_outputs`` between the ones computed</span>
+<span class="sd">        explicitly by the model and the ones computed with autograd.</span>
+
+<span class="sd">        :return: the outputs to request from the model, containing only the explicit</span>
+<span class="sd">            gradients; and for each output the list of gradients to compute with</span>
+<span class="sd">            autograd.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">gradients</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">request</span> <span class="ow">in</span> <span class="n">requested_outputs</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">requested_outputs</span><span class="p">),</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">requested_outputs</span><span class="p">]</span>
+
+        <span class="n">capabilities</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_raw_capabilities</span><span class="p">()</span>
+
+        <span class="n">inner_outputs</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">autograd_gradients</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">request</span> <span class="ow">in</span> <span class="n">requested_outputs</span><span class="p">:</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">for</span> <span class="n">output</span> <span class="ow">in</span> <span class="n">capabilities</span><span class="o">.</span><span class="n">outputs</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">output</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">request</span><span class="o">.</span><span class="n">name</span>
+                    <span class="ow">and</span> <span class="n">output</span><span class="o">.</span><span class="n">sample_kind</span> <span class="o">==</span> <span class="n">request</span><span class="o">.</span><span class="n">sample_kind</span>
+                <span class="p">):</span>
+                    <span class="n">found</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="n">declared</span> <span class="o">=</span> <span class="n">output</span>
+                    <span class="k">break</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"the model does not declare the requested output "</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' with sample kind '</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">sample_kind</span><span class="si">}</span><span class="s2">'"</span>
+                <span class="p">)</span>
+
+            <span class="n">explicit</span> <span class="o">=</span> <span class="n">declared</span><span class="o">.</span><span class="n">gradients</span>
+
+            <span class="n">gradients</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">gradients</span> <span class="k">if</span> <span class="n">g</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">explicit</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">gradients</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_supports_autograd</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"gradients of '</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' with sample kind "</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">request</span><span class="o">.</span><span class="n">sample_kind</span><span class="si">}</span><span class="s2">' can not be computed with autograd"</span>
+                <span class="p">)</span>
+            <span class="n">autograd_gradients</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gradients</span><span class="p">)</span>
+
+            <span class="n">inner_outputs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">Quantity</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">unit</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">unit</span><span class="p">,</span>
+                    <span class="n">sample_kind</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">sample_kind</span><span class="p">,</span>
+                    <span class="n">description</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
+                    <span class="n">gradients</span><span class="o">=</span><span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">gradients</span> <span class="k">if</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">explicit</span><span class="p">],</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">inner_outputs</span><span class="p">,</span> <span class="n">autograd_gradients</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_capabilities_wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">implementation</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModelCapabilities</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Wrap a subclass ``implementation`` of capabilities() to add autograd gradients</span>
+<span class="sd">        to the outputs.</span>
+<span class="sd">        """</span>
+        <span class="n">capabilities</span> <span class="o">=</span> <span class="n">implementation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">capabilities</span><span class="p">,</span> <span class="n">ModelCapabilities</span><span class="p">):</span>
+            <span class="c1"># let the caller report the error</span>
+            <span class="k">return</span> <span class="n">capabilities</span>
+
+        <span class="c1"># work on a copy, the implementation might return a cached object</span>
+        <span class="n">capabilities</span> <span class="o">=</span> <span class="n">ModelCapabilities</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">capabilities</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+
+        <span class="n">outputs</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">output</span> <span class="ow">in</span> <span class="n">capabilities</span><span class="o">.</span><span class="n">outputs</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">_supports_autograd</span><span class="p">(</span><span class="n">output</span><span class="p">):</span>
+                <span class="n">gradients</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">gradients</span>
+                <span class="k">for</span> <span class="n">gradient</span> <span class="ow">in</span> <span class="n">_AUTOGRAD_GRADIENTS</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">gradient</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">gradients</span><span class="p">:</span>
+                        <span class="n">gradients</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gradient</span><span class="p">)</span>
+
+                <span class="n">output</span> <span class="o">=</span> <span class="n">Quantity</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">output</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">unit</span><span class="o">=</span><span class="n">output</span><span class="o">.</span><span class="n">unit</span><span class="p">,</span>
+                    <span class="n">sample_kind</span><span class="o">=</span><span class="n">output</span><span class="o">.</span><span class="n">sample_kind</span><span class="p">,</span>
+                    <span class="n">description</span><span class="o">=</span><span class="n">output</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
+                    <span class="n">gradients</span><span class="o">=</span><span class="n">gradients</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="n">outputs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+
+        <span class="n">capabilities</span><span class="o">.</span><span class="n">outputs</span> <span class="o">=</span> <span class="n">outputs</span>
+        <span class="k">return</span> <span class="n">capabilities</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_requested_pair_lists_wrapper</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">implementation</span><span class="p">,</span>
+        <span class="n">requested_outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Quantity</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PairListOptions</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Wrap a subclass ``implementation`` of ``requested_pair_lists()`` to collect the</span>
+<span class="sd">        requests from all the sub-modules of this model.</span>
+<span class="sd">        """</span>
+        <span class="n">inner_outputs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_split_gradients</span><span class="p">(</span><span class="n">requested_outputs</span><span class="p">)</span>
+
+        <span class="n">requested</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PairListOptions</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">module_name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_modules_with</span><span class="p">(</span><span class="s2">"requested_pair_lists"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">module</span> <span class="ow">is</span> <span class="bp">self</span><span class="p">:</span>
+                <span class="n">new_requests</span> <span class="o">=</span> <span class="n">implementation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner_outputs</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">TorchModel</span><span class="p">):</span>
+                <span class="c1"># only get the requests of this module, its sub-modules are already</span>
+                <span class="c1"># part of `self._modules_with()`</span>
+                <span class="n">new_requests</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">_raw_requested_pair_lists</span><span class="p">(</span><span class="n">inner_outputs</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">new_requests</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">requested_pair_lists</span><span class="p">(</span><span class="n">inner_outputs</span><span class="p">)</span>
+
+            <span class="k">for</span> <span class="n">new_options</span> <span class="ow">in</span> <span class="n">new_requests</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">new_options</span><span class="p">,</span> <span class="n">PairListOptions</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"requested_pair_lists() of </span><span class="si">{</span><span class="n">module_name</span><span class="si">}</span><span class="s2"> must return a "</span>
+                        <span class="sa">f</span><span class="s2">"list of PairListOptions, got an element of type "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">new_options</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+                    <span class="p">)</span>
+
+                <span class="n">new_options</span> <span class="o">=</span> <span class="n">PairListOptions</span><span class="p">(</span>
+                    <span class="n">cutoff</span><span class="o">=</span><span class="n">new_options</span><span class="o">.</span><span class="n">cutoff</span><span class="p">,</span>
+                    <span class="n">full_list</span><span class="o">=</span><span class="n">new_options</span><span class="o">.</span><span class="n">full_list</span><span class="p">,</span>
+                    <span class="n">strict</span><span class="o">=</span><span class="n">new_options</span><span class="o">.</span><span class="n">strict</span><span class="p">,</span>
+                    <span class="n">requested_by</span><span class="o">=</span><span class="n">new_options</span><span class="o">.</span><span class="n">requested_by</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">new_options</span><span class="o">.</span><span class="n">add_request</span><span class="p">(</span><span class="n">module_name</span><span class="p">)</span>
+
+                <span class="k">for</span> <span class="n">existing</span> <span class="ow">in</span> <span class="n">requested</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">existing</span> <span class="o">==</span> <span class="n">new_options</span><span class="p">:</span>
+                        <span class="k">for</span> <span class="n">request</span> <span class="ow">in</span> <span class="n">new_options</span><span class="o">.</span><span class="n">requested_by</span><span class="p">:</span>
+                            <span class="n">existing</span><span class="o">.</span><span class="n">add_request</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+                        <span class="k">break</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">requested</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_options</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">requested</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_requested_inputs_wrapper</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">implementation</span><span class="p">,</span>
+        <span class="n">requested_outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Quantity</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Quantity</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Wrap a subclass ``implementation`` of ``requested_inputs()`` to collect the</span>
+<span class="sd">        requests from all the sub-modules of this model.</span>
+<span class="sd">        """</span>
+        <span class="n">inner_outputs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_split_gradients</span><span class="p">(</span><span class="n">requested_outputs</span><span class="p">)</span>
+
+        <span class="n">requested</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">requestors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">module_name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_modules_with</span><span class="p">(</span><span class="s2">"requested_inputs"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">module</span> <span class="ow">is</span> <span class="bp">self</span><span class="p">:</span>
+                <span class="n">new_inputs</span> <span class="o">=</span> <span class="n">implementation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inner_outputs</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">TorchModel</span><span class="p">):</span>
+                <span class="c1"># only get the requests of this module, its sub-modules are already</span>
+                <span class="c1"># part of `self._modules_with()`</span>
+                <span class="n">new_inputs</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">_raw_requested_inputs</span><span class="p">(</span><span class="n">inner_outputs</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">new_inputs</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">requested_inputs</span><span class="p">(</span><span class="n">inner_outputs</span><span class="p">)</span>
+
+            <span class="k">for</span> <span class="n">new_input</span> <span class="ow">in</span> <span class="n">new_inputs</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">new_input</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"requested_inputs() of </span><span class="si">{</span><span class="n">module_name</span><span class="si">}</span><span class="s2"> must return a list of "</span>
+                        <span class="sa">f</span><span class="s2">"Quantity, got an element of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">new_input</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+                    <span class="p">)</span>
+
+                <span class="n">name</span> <span class="o">=</span> <span class="n">new_input</span><span class="o">.</span><span class="n">name</span>
+                <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">requested</span><span class="p">:</span>
+                    <span class="n">requested</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_input</span>
+                    <span class="n">requestors</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">module_name</span>
+                    <span class="k">continue</span>
+
+                <span class="n">existing</span> <span class="o">=</span> <span class="n">requested</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">attribute</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"sample_kind"</span><span class="p">]:</span>
+                    <span class="n">new_value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">new_input</span><span class="p">,</span> <span class="n">attribute</span><span class="p">)</span>
+                    <span class="n">existing_value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">existing</span><span class="p">,</span> <span class="n">attribute</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">new_value</span> <span class="o">!=</span> <span class="n">existing_value</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">"the input '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' is requested with different "</span>
+                            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">attribute</span><span class="si">}</span><span class="s2"> by '</span><span class="si">{</span><span class="n">module_name</span><span class="si">}</span><span class="s2">' "</span>
+                            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">attribute</span><span class="si">}</span><span class="s2">='</span><span class="si">{</span><span class="n">new_value</span><span class="si">}</span><span class="s2">') and "</span>
+                            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">requestors</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2">' (</span><span class="si">{</span><span class="n">attribute</span><span class="si">}</span><span class="s2">='</span><span class="si">{</span><span class="n">existing_value</span><span class="si">}</span><span class="s2">')"</span>
+                        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">requested</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_modules_with</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Iterate over all the modules in this model (including the model itself) with a</span>
+<span class="sd">        method named ``method``, yielding ``(name, module)`` pairs.</span>
+<span class="sd">        """</span>
+        <span class="n">root_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">named_modules</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">method</span><span class="p">):</span>
+                <span class="k">yield</span> <span class="p">(</span><span class="n">root_name</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">""</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">root_name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">module</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_supports_autograd</span><span class="p">(</span><span class="n">quantity</span><span class="p">:</span> <span class="n">Quantity</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Wether a given quantity can have gradients computed with autograd."""</span>
+    <span class="k">if</span> <span class="n">quantity</span><span class="o">.</span><span class="n">sample_kind</span> <span class="o">!=</span> <span class="s2">"system"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">if</span> <span class="s2">"::"</span> <span class="ow">in</span> <span class="n">quantity</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+        <span class="c1"># custom quantities can have any gradients</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="n">base_name</span> <span class="o">=</span> <span class="n">quantity</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">base_name</span> <span class="ow">in</span> <span class="n">_AUTOGRAD_STANDARD_QUANTITIES</span>
+
+
+<span class="nd">@contextlib</span><span class="o">.</span><span class="n">contextmanager</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_run_with_stream</span><span class="p">(</span><span class="n">device</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">stream</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Run the torch code inside this context manager following the contract of</span>
+<span class="sd">    ``execute_inner`` for ``stream`` (see :c:func:`mta_execute_model`).</span>
+
+<span class="sd">    On CUDA, the code runs with ``stream`` as the current torch stream, or waits for all</span>
+<span class="sd">    the work to finish if ``stream`` is ``None``. Torch can not use a Metal command</span>
+<span class="sd">    queue it does not own, so on MPS this waits for the work on ``stream`` to finish</span>
+<span class="sd">    before running the code, and waits for the work submitted by torch to finish</span>
+<span class="sd">    afterward.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">device</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"cuda"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">stream</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">yield</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">synchronize</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">stream</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">torch_stream</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">default_stream</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">torch_stream</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">ExternalStream</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+
+            <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="n">torch_stream</span><span class="p">):</span>
+                <span class="k">yield</span>
+    <span class="k">elif</span> <span class="n">device</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"mps"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">stream</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">device_id</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">device</span><span class="o">.</span><span class="n">index</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">device</span><span class="o">.</span><span class="n">index</span>
+            <span class="n">stream_synchronize</span><span class="p">((</span><span class="n">DLDeviceType</span><span class="o">.</span><span class="n">kDLMetal</span><span class="p">,</span> <span class="n">device_id</span><span class="p">),</span> <span class="n">stream</span><span class="p">)</span>
+        <span class="k">yield</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">mps</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">yield</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_torch_system</span><span class="p">(</span>
+    <span class="n">system</span><span class="p">:</span> <span class="n">System</span><span class="p">,</span> <span class="n">gradients</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">System</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create a new :py:class:`System` containing the same data as ``system``, using</span>
+<span class="sd">    :py:class:`torch.Tensor` for all arrays. If ``gradients`` contains ``"positions"``</span>
+<span class="sd">    and/or ``"strain"``, the new system is set up to compute these gradients with</span>
+<span class="sd">    autograd.</span>
+
+<span class="sd">    The data is shared with ``system`` whenever possible, instead of being copied.</span>
+
+<span class="sd">    :return: the new system, and the tensors to use as inputs to compute the</span>
+<span class="sd">        ``gradients`` with autograd.</span>
+<span class="sd">    """</span>
+    <span class="n">system</span><span class="o">.</span><span class="n">arrays_backend</span> <span class="o">=</span> <span class="s2">"torch"</span>
+    <span class="n">positions</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">positions</span>
+    <span class="n">cell</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">cell</span>
+
+    <span class="n">inputs</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="s2">"positions"</span> <span class="ow">in</span> <span class="n">gradients</span><span class="p">:</span>
+        <span class="n">positions</span> <span class="o">=</span> <span class="n">positions</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">inputs</span><span class="p">[</span><span class="s2">"positions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">positions</span>
+
+    <span class="k">if</span> <span class="s2">"strain"</span> <span class="ow">in</span> <span class="n">gradients</span><span class="p">:</span>
+        <span class="n">strain</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span>
+            <span class="mi">3</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">positions</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">positions</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+        <span class="n">positions</span> <span class="o">=</span> <span class="n">positions</span> <span class="o">@</span> <span class="n">strain</span>
+        <span class="n">cell</span> <span class="o">=</span> <span class="n">cell</span> <span class="o">@</span> <span class="n">strain</span>
+        <span class="n">inputs</span><span class="p">[</span><span class="s2">"strain"</span><span class="p">]</span> <span class="o">=</span> <span class="n">strain</span>
+
+    <span class="n">new_system</span> <span class="o">=</span> <span class="n">System</span><span class="p">(</span>
+        <span class="n">system</span><span class="o">.</span><span class="n">types</span><span class="p">,</span>
+        <span class="n">positions</span><span class="p">,</span>
+        <span class="n">cell</span><span class="p">,</span>
+        <span class="n">system</span><span class="o">.</span><span class="n">pbc</span><span class="p">,</span>
+        <span class="n">length_unit</span><span class="o">=</span><span class="n">system</span><span class="o">.</span><span class="n">length_unit</span><span class="p">,</span>
+        <span class="n">arrays_backend</span><span class="o">=</span><span class="s2">"torch"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">options</span> <span class="ow">in</span> <span class="n">system</span><span class="o">.</span><span class="n">known_pairs</span><span class="p">():</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">pairs</span><span class="p">(</span><span class="n">options</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">array_backend</span><span class="o">=</span><span class="s2">"torch"</span><span class="p">)</span>
+        <span class="n">samples</span> <span class="o">=</span> <span class="n">pairs</span><span class="o">.</span><span class="n">samples</span>
+        <span class="n">vectors</span> <span class="o">=</span> <span class="n">pairs</span><span class="o">.</span><span class="n">values</span>
+        <span class="c1"># register the pair vectors given by the engine with autograd, to make sure</span>
+        <span class="c1"># gradients can flow from them to the positions and cell</span>
+        <span class="n">vectors</span> <span class="o">=</span> <span class="n">_PairsAutograd</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">vectors</span><span class="p">,</span> <span class="n">samples</span><span class="p">)</span>
+
+        <span class="n">new_pairs</span> <span class="o">=</span> <span class="n">TensorBlock</span><span class="p">(</span>
+            <span class="n">values</span><span class="o">=</span><span class="n">vectors</span><span class="p">,</span>
+            <span class="n">samples</span><span class="o">=</span><span class="n">samples</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">array_backend</span><span class="o">=</span><span class="s2">"torch"</span><span class="p">),</span>
+            <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">array_backend</span><span class="o">=</span><span class="s2">"torch"</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">pairs</span><span class="o">.</span><span class="n">components</span><span class="p">],</span>
+            <span class="n">properties</span><span class="o">=</span><span class="n">pairs</span><span class="o">.</span><span class="n">properties</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">array_backend</span><span class="o">=</span><span class="s2">"torch"</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">new_system</span><span class="o">.</span><span class="n">add_pairs</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">new_pairs</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">system</span><span class="o">.</span><span class="n">known_custom_data</span><span class="p">():</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">custom_data</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">new_system</span><span class="o">.</span><span class="n">add_custom_data</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">array_backend</span><span class="o">=</span><span class="s2">"torch"</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">new_system</span><span class="p">,</span> <span class="n">inputs</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_PairsAutograd</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">autograd</span><span class="o">.</span><span class="n">Function</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Register the pair vectors computed by the engine in the computational graph, as</span>
+<span class="sd">    ``vectors = positions[second] - positions[first] + cell_shifts @ cell``, without</span>
+<span class="sd">    actually re-computing them.</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">positions</span><span class="p">,</span> <span class="n">cell</span><span class="p">,</span> <span class="n">vectors</span><span class="p">,</span> <span class="n">samples</span><span class="p">):</span>
+        <span class="n">ctx</span><span class="o">.</span><span class="n">samples</span> <span class="o">=</span> <span class="n">samples</span>
+        <span class="n">ctx</span><span class="o">.</span><span class="n">positions_shape</span> <span class="o">=</span> <span class="n">positions</span><span class="o">.</span><span class="n">shape</span>
+        <span class="c1"># WARNING: we are not using `torch.autograd.Function` in the usual way here.</span>
+        <span class="c1"># Instead we take the already computed vectors and return them directly. This</span>
+        <span class="c1"># still causes torch to register the right function for `backward`.</span>
+        <span class="k">return</span> <span class="n">vectors</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">backward</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">vectors_grad</span><span class="p">):</span>
+        <span class="n">vectors_grad</span> <span class="o">=</span> <span class="n">vectors_grad</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+        <span class="n">positions_grad</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">needs_input_grad</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="n">positions_grad</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+                <span class="n">ctx</span><span class="o">.</span><span class="n">positions_shape</span><span class="p">,</span>
+                <span class="n">dtype</span><span class="o">=</span><span class="n">vectors_grad</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span>
+                <span class="n">device</span><span class="o">=</span><span class="n">vectors_grad</span><span class="o">.</span><span class="n">device</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">positions_grad</span><span class="o">.</span><span class="n">index_add_</span><span class="p">(</span>
+                <span class="mi">0</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">samples</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"second_atom"</span><span class="p">),</span> <span class="n">vectors_grad</span>
+            <span class="p">)</span>
+            <span class="n">positions_grad</span><span class="o">.</span><span class="n">index_add_</span><span class="p">(</span>
+                <span class="mi">0</span><span class="p">,</span> <span class="n">ctx</span><span class="o">.</span><span class="n">samples</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"first_atom"</span><span class="p">),</span> <span class="n">vectors_grad</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=-</span><span class="mi">1</span>
+            <span class="p">)</span>
+
+        <span class="n">cell_grad</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">ctx</span><span class="o">.</span><span class="n">needs_input_grad</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">cell_shifts</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+                <span class="p">[</span>
+                    <span class="n">ctx</span><span class="o">.</span><span class="n">samples</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"cell_shift_a"</span><span class="p">),</span>
+                    <span class="n">ctx</span><span class="o">.</span><span class="n">samples</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"cell_shift_b"</span><span class="p">),</span>
+                    <span class="n">ctx</span><span class="o">.</span><span class="n">samples</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"cell_shift_c"</span><span class="p">),</span>
+                <span class="p">],</span>
+                <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">vectors_grad</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">cell_grad</span> <span class="o">=</span> <span class="n">cell_shifts</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">vectors_grad</span>
+
+        <span class="k">return</span> <span class="n">positions_grad</span><span class="p">,</span> <span class="n">cell_grad</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_BackwardCalls</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Count the backward calls needed to compute all the gradients with autograd, to</span>
+<span class="sd">    only keep the computational graph alive until the last of them.</span>
+
+<span class="sd">    Keeping the graph with ``retain_graph=True`` in the last call wastes memory, and</span>
+<span class="sd">    is not supported by default by backward functions created by</span>
+<span class="sd">    :py:func:`torch.compile`.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">outputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TensorMap</span><span class="p">],</span> <span class="n">gradients</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]):</span>
+        <span class="c1"># this must match the calls to `torch.autograd.grad` in `_autograd_gradients`</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">output</span><span class="p">,</span> <span class="n">output_gradients</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">gradients</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">output_gradients</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="n">TensorMap</span><span class="p">):</span>
+                <span class="k">continue</span>
+
+            <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">output</span><span class="o">.</span><span class="n">blocks</span><span class="p">():</span>
+                <span class="n">values</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">values</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="ow">and</span> <span class="n">values</span><span class="o">.</span><span class="n">requires_grad</span><span class="p">:</span>
+                    <span class="c1"># one call for each entry along the components and properties</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span> <span class="o">+=</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">retain_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Register a new backward call, and check if the graph should be kept alive</span>
+<span class="sd">        after it.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_finalize_output</span><span class="p">(</span>
+    <span class="n">output</span><span class="p">:</span> <span class="n">TensorMap</span><span class="p">,</span>
+    <span class="n">gradients</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">systems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">System</span><span class="p">],</span>
+    <span class="n">autograd_inputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]],</span>
+    <span class="n">backward_calls</span><span class="p">:</span> <span class="n">_BackwardCalls</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TensorMap</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Add the ``gradients`` computed with autograd to ``output``, and detach all the</span>
+<span class="sd">    arrays from the computational graph to allow exporting them through DLPack.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="n">TensorMap</span><span class="p">):</span>
+        <span class="c1"># let the caller report the error</span>
+        <span class="k">return</span> <span class="n">output</span>
+
+    <span class="n">blocks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">output</span><span class="o">.</span><span class="n">blocks</span><span class="p">():</span>
+        <span class="n">new_block</span> <span class="o">=</span> <span class="n">mts</span><span class="o">.</span><span class="n">detach_block</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">gradients</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">parameter</span><span class="p">,</span> <span class="n">gradient</span> <span class="ow">in</span> <span class="n">_autograd_gradients</span><span class="p">(</span>
+                <span class="n">block</span><span class="p">,</span> <span class="n">gradients</span><span class="p">,</span> <span class="n">systems</span><span class="p">,</span> <span class="n">autograd_inputs</span><span class="p">,</span> <span class="n">backward_calls</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">new_block</span><span class="o">.</span><span class="n">add_gradient</span><span class="p">(</span><span class="n">parameter</span><span class="p">,</span> <span class="n">gradient</span><span class="p">)</span>
+
+        <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_block</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">TensorMap</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="n">blocks</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_autograd_gradients</span><span class="p">(</span>
+    <span class="n">block</span><span class="p">:</span> <span class="n">TensorBlock</span><span class="p">,</span>
+    <span class="n">gradients</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">systems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">System</span><span class="p">],</span>
+    <span class="n">autograd_inputs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]],</span>
+    <span class="n">backward_calls</span><span class="p">:</span> <span class="n">_BackwardCalls</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">TensorBlock</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute the ``gradients`` of the per-system ``block`` with respect to the positions</span>
+<span class="sd">    and/or strain of ``systems``, using autograd.</span>
+
+<span class="sd">    The gradients are computed separately for each entry along the components and</span>
+<span class="sd">    properties of ``block``, but simultaneously for all samples, since each system has</span>
+<span class="sd">    a single sample and the different systems are independent.</span>
+<span class="sd">    """</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">values</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="s2">"outputs of TorchModel must contain torch.Tensor to compute gradients "</span>
+            <span class="sa">f</span><span class="s2">"with autograd, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="n">device</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">device</span>
+
+    <span class="n">sample_systems</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">samples</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"system"</span><span class="p">)</span>
+    <span class="c1"># Python integers, to index the lists of systems and gradients</span>
+    <span class="n">system_ids</span> <span class="o">=</span> <span class="n">sample_systems</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="n">n_samples</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="c1"># shape of the components and properties, shared with the gradients</span>
+    <span class="n">values_shape</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="n">flat_values</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># inputs for autograd, for all the systems</span>
+    <span class="n">positions</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="s2">"positions"</span> <span class="ow">in</span> <span class="n">gradients</span><span class="p">:</span>
+        <span class="n">positions</span> <span class="o">=</span> <span class="p">[</span><span class="n">system_inputs</span><span class="p">[</span><span class="s2">"positions"</span><span class="p">]</span> <span class="k">for</span> <span class="n">system_inputs</span> <span class="ow">in</span> <span class="n">autograd_inputs</span><span class="p">]</span>
+
+    <span class="n">strain</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="s2">"strain"</span> <span class="ow">in</span> <span class="n">gradients</span><span class="p">:</span>
+        <span class="n">strain</span> <span class="o">=</span> <span class="p">[</span><span class="n">system_inputs</span><span class="p">[</span><span class="s2">"strain"</span><span class="p">]</span> <span class="k">for</span> <span class="n">system_inputs</span> <span class="ow">in</span> <span class="n">autograd_inputs</span><span class="p">]</span>
+
+    <span class="c1"># a single backward call computes the gradients w.r.t. both</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">positions</span> <span class="o">+</span> <span class="n">strain</span>
+
+    <span class="c1"># all_grads[i][column] is the gradient of `flat_values[:, column]` w.r.t. inputs[i]</span>
+    <span class="n">all_grads</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">flat_values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">requires_grad</span><span class="p">:</span>
+            <span class="n">grads</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">autograd</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span>
+                <span class="n">flat_values</span><span class="p">[:,</span> <span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+                <span class="n">inputs</span><span class="p">,</span>
+                <span class="n">retain_graph</span><span class="o">=</span><span class="n">backward_calls</span><span class="o">.</span><span class="n">retain_graph</span><span class="p">(),</span>
+                <span class="n">allow_unused</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">materialize_grads</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">grads</span> <span class="o">=</span> <span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span> <span class="k">for</span> <span class="nb">input</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">]</span>
+
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">grad</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grads</span><span class="p">):</span>
+            <span class="n">all_grads</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">grad</span><span class="o">.</span><span class="n">detach</span><span class="p">())</span>
+
+    <span class="c1"># stack the different components &amp; properties as the last dimensions</span>
+    <span class="n">all_grads</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">grads</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">*</span><span class="n">grads</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="o">*</span><span class="n">values_shape</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">grads</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span>
+        <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+            <span class="p">(</span><span class="o">*</span><span class="nb">input</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="o">*</span><span class="n">values_shape</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">values</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">grads</span><span class="p">,</span> <span class="nb">input</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">all_grads</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">]</span>
+
+    <span class="n">positions_grads</span> <span class="o">=</span> <span class="n">all_grads</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">positions</span><span class="p">)]</span>
+    <span class="n">strain_grads</span> <span class="o">=</span> <span class="n">all_grads</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">positions</span><span class="p">)</span> <span class="p">:]</span>
+
+    <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="s2">"positions"</span> <span class="ow">in</span> <span class="n">gradients</span><span class="p">:</span>
+        <span class="c1"># one gradient sample for each atom in each sample's system</span>
+        <span class="n">n_atoms</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
+            <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">systems</span><span class="p">[</span><span class="n">system_id</span><span class="p">])</span> <span class="k">for</span> <span class="n">system_id</span> <span class="ow">in</span> <span class="n">system_ids</span><span class="p">],</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span>
+            <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">first_atom</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">n_atoms</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span> <span class="o">-</span> <span class="n">n_atoms</span>
+        <span class="n">all_atoms</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n_atoms</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">sample_ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">grad_samples</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">torch</span><span class="o">.</span><span class="n">repeat_interleave</span><span class="p">(</span><span class="n">sample_ids</span><span class="p">,</span> <span class="n">n_atoms</span><span class="p">),</span>
+                <span class="n">torch</span><span class="o">.</span><span class="n">repeat_interleave</span><span class="p">(</span><span class="n">sample_systems</span><span class="p">,</span> <span class="n">n_atoms</span><span class="p">),</span>
+                <span class="n">all_atoms</span> <span class="o">-</span> <span class="n">torch</span><span class="o">.</span><span class="n">repeat_interleave</span><span class="p">(</span><span class="n">first_atom</span><span class="p">,</span> <span class="n">n_atoms</span><span class="p">),</span>
+            <span class="p">],</span>
+            <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">grad_values</span> <span class="o">=</span> <span class="p">[</span><span class="n">positions_grads</span><span class="p">[</span><span class="n">system_id</span><span class="p">]</span> <span class="k">for</span> <span class="n">system_id</span> <span class="ow">in</span> <span class="n">system_ids</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">grad_values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">grad_values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+                <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="o">*</span><span class="n">values_shape</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">values</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">grad_values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">grad_values</span><span class="p">)</span>
+
+        <span class="n">xyz</span> <span class="o">=</span> <span class="n">_labels_range</span><span class="p">(</span><span class="s2">"xyz"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"positions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">TensorBlock</span><span class="p">(</span>
+            <span class="n">values</span><span class="o">=</span><span class="n">grad_values</span><span class="p">,</span>
+            <span class="n">samples</span><span class="o">=</span><span class="n">Labels</span><span class="p">(</span>
+                <span class="p">[</span><span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"system"</span><span class="p">,</span> <span class="s2">"atom"</span><span class="p">],</span> <span class="n">grad_samples</span><span class="p">,</span> <span class="n">assume_unique</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">),</span>
+            <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">xyz</span><span class="p">]</span> <span class="o">+</span> <span class="n">block</span><span class="o">.</span><span class="n">components</span><span class="p">,</span>
+            <span class="n">properties</span><span class="o">=</span><span class="n">block</span><span class="o">.</span><span class="n">properties</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="s2">"strain"</span> <span class="ow">in</span> <span class="n">gradients</span><span class="p">:</span>
+        <span class="n">grad_values</span> <span class="o">=</span> <span class="p">[</span><span class="n">strain_grads</span><span class="p">[</span><span class="n">system_id</span><span class="p">]</span> <span class="k">for</span> <span class="n">system_id</span> <span class="ow">in</span> <span class="n">system_ids</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">grad_values</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">grad_values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+                <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="o">*</span><span class="n">values_shape</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">values</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">values</span><span class="o">.</span><span class="n">device</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">grad_values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">grad_values</span><span class="p">)</span>
+
+        <span class="n">xyz_1</span> <span class="o">=</span> <span class="n">_labels_range</span><span class="p">(</span><span class="s2">"xyz_1"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">xyz_2</span> <span class="o">=</span> <span class="n">_labels_range</span><span class="p">(</span><span class="s2">"xyz_2"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">results</span><span class="p">[</span><span class="s2">"strain"</span><span class="p">]</span> <span class="o">=</span> <span class="n">TensorBlock</span><span class="p">(</span>
+            <span class="n">values</span><span class="o">=</span><span class="n">grad_values</span><span class="p">,</span>
+            <span class="n">samples</span><span class="o">=</span><span class="n">_labels_range</span><span class="p">(</span><span class="s2">"sample"</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">),</span>
+            <span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">xyz_1</span><span class="p">,</span> <span class="n">xyz_2</span><span class="p">]</span> <span class="o">+</span> <span class="n">block</span><span class="o">.</span><span class="n">components</span><span class="p">,</span>
+            <span class="n">properties</span><span class="o">=</span><span class="n">block</span><span class="o">.</span><span class="n">properties</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">results</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_labels_range</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Labels</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">Labels</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">name</span><span class="p">],</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="n">assume_unique</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, the metatomic developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../_static/js/custom.js?v=4b1677b9"></script>
+    <script data-domain="docs.metatensor.org" defer="defer" src="https://plausible.io/js/script.js"></script>
+    </body>
+</html>

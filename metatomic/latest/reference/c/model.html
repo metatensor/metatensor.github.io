@@ -1,0 +1,730 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="Plugin system" href="plugin.html"><link rel="prev" title="System" href="system.html">
+        <link rel="canonical" href="https://docs.metatensor.org/metatomic/latest/reference/c/model.html">
+        <link rel="prefetch" href="../../_static/images/metatomic-horizontal.png" as="image">
+        <link rel="prefetch" href="../../_static/images/metatomic-horizontal-dark.png" as="image">
+
+    <link rel="shortcut icon" href="../../_static/metatomic-64.png"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>Model - Metatomic</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/metatomic.css?v=9065d556" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Metatomic</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/images/metatomic-horizontal.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/images/metatomic-horizontal-dark.png" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">API reference</a><input aria-label="Toggle navigation of API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="index.html">C API reference</a><input aria-label="Toggle navigation of C API reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="system.html">System</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plugin.html">Plugin system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../cxx/index.html">C++ API reference</a><input aria-label="Toggle navigation of C++ API reference" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cxx/system.html">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cxx/model.html">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cxx/plugin.html">Plugin system</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cxx/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cxx/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../python/index.html">Python API reference</a><input aria-label="Toggle navigation of Python API reference" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../python/system.html">System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/metadata.html">Metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/run-model.html">Executing models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/new-model.html">Defining new models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../python/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../torch/index.html">PyTorch API reference</a><input aria-label="Toggle navigation of PyTorch API reference" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../torch/system.html">Systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/metadata.html">Metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/run-model.html">Executing models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/new-model.html">Defining new models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/misc.html">Miscellaneous</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/legacy.html">Legacy API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/wrappers.html">Model wrappers</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../torch/o3/index.html">O(3) symmetries</a><input aria-label="Toggle navigation of O(3) symmetries" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/conventions.html">Conventions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/transformations.html">O(3) transformations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/tensors.html">Cartesian and spherical tensors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../torch/o3/symmetrized.html">Symmetrized models</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../torch/CHANGELOG.html">Changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../json-formats.html">JSON data formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../units.html">Units</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../quantities/index.html">Standard quantities</a><input aria-label="Toggle navigation of Standard quantities" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/energy.html">Energy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/energy.html#energy-ensemble">Energy ensemble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/energy.html#energy-uncertainty">Energy uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/non_conservative.html">Non-conservative force</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/non_conservative.html#non-conservative-stress">Non-conservative stress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/mass.html">Mass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/position.html">Position</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/momentum.html">Momentum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/velocity.html">Velocity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/charge.html">Charge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/heat_flux.html">Heat Flux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/spin_multiplicity.html">Spin multiplicity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/feature.html">Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quantities/variants.html">Variants</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../engines/index.html">Simulation engines</a><input aria-label="Toggle navigation of Simulation engines" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/ase.html">ASE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/chemiscope.html">chemiscope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/eon.html">eOn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/gromacs.html">GROMACS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/ipi.html">i-PI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/lammps.html">LAMMPS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/plumed.html">PLUMED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../engines/torchsim.html">TorchSim</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../examples/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/ase/index.html">ASE tutorials</a><input aria-label="Toggle navigation of ASE tutorials" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/ase/1-md.html">Running Molecular Dynamics with ASE</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/torchsim/index.html">Torch-Sim tutorials</a><input aria-label="Toggle navigation of Torch-Sim tutorials" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torchsim/1-getting-started.html">Getting started with TorchSim</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torchsim/2-batched-md.html">Batched simulations with TorchSim</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/c/index.html">C API tutorials</a><input aria-label="Toggle navigation of C API tutorials" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/1-create-system.html">Creating <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/2-using-system.html">Using <code class="docutils literal notranslate"><span class="pre">mta_system_t</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/3-model.html">Defining a custom model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/c/4-plugin.html">Creating a plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../examples/torch/index.html">PyTorch tutorials</a><input aria-label="Toggle navigation of PyTorch tutorials" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torch/1-export-atomistic-model.html">Exporting a model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torch/2-model-with-pairs.html">Creating models that use pair lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../examples/torch/3-profiling.html">Profiling your models</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../devdoc/index.html">Developer documentation</a><input aria-label="Toggle navigation of Developer documentation" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../devdoc/get-started.html">Getting started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../devdoc/testing-plugins.html">Testing plugins</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../cite.html">Citing metatomic</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../_sources/reference/c/model.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="model">
+<h1>Model<a class="headerlink" href="#model" title="Link to this heading">¶</a></h1>
+<p>Models in metatomic are represented by a <a class="reference internal" href="#c.mta_model_t" title="mta_model_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">mta_model_t</span></code></a>, which implements
+a <a class="reference external" href="https://en.wikipedia.org/wiki/Virtual_method_table">virtual table</a>, storing together the data of the model and functions that
+operate on this data to implement the model interface.</p>
+<p>Models are typically provided by a plugin (see <a class="reference internal" href="plugin.html#c.mta_plugin_t" title="mta_plugin_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">mta_plugin_t</span></code></a>), and
+should be loaded with <a class="reference internal" href="#c.mta_load_model" title="mta_load_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_load_model()</span></code></a> and executed through
+<a class="reference internal" href="#c.mta_execute_model" title="mta_execute_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_execute_model()</span></code></a>. See <a class="reference internal" href="../../examples/c/3-model.html#c-tutorial-model"><span class="std std-ref">this tutorial</span></a> for an
+example model implemented in C.</p>
+<hr class="docutils" />
+<dl class="c function">
+<dt class="sig sig-object c" id="c.mta_load_model">
+<span class="target" id="metatomic_8h_1a3b0dda42374c6c212b15bfdce7e16097"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_status_t" title="mta_status_t"><span class="n"><span class="pre">mta_status_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mta_load_model</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">load_from</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">options_json</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">plugin_name</span></span>, <span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#c.mta_model_t" title="mta_model_t"><span class="n"><span class="pre">mta_model_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">model</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.mta_load_model" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Load a model from <code class="docutils literal notranslate"><span class="pre">load_from</span></code> with the given options.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">plugin_name</span></code> is a NULL pointer, metatomic will try to determine the correct plugin to use by checking the <code class="docutils literal notranslate"><span class="pre">load_from</span></code> parameter. If we can not determine the correct plugin, we then try to load the model with each registered plugin until one succeeds.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">plugin_name</span></code> is given, then we only try to load the model with the specified plugin, and return an error if the plugin can not load the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>plugin_name</strong> – optional null-terminated UTF-8 string containing the name of the plugin to use for loading the model, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> to let metatomic search for a correct plugin </p></li>
+<li><p><strong>load_from</strong> – a null-terminated UTF-8 string describing where to load the model from (e.g. a file path, a model name, etc.). The interpretation of this string is up to the plugin. </p></li>
+<li><p><strong>options_json</strong> – a null-terminated UTF-8 string containing a set of string keys and string value options for loading the model. The interpretation of these options is up to the plugin. </p></li>
+<li><p><strong>model</strong> – output pointer to the loaded model. The caller takes ownership of the model and must unload it when the model is no longer needed. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">MTA_SUCCESS</span></code> if the model was loaded successfully, or another status code if an error occurs. You can get more details about the error with <code class="docutils literal notranslate"><span class="pre">mta_last_error</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.mta_execute_model">
+<span class="target" id="metatomic_8h_1a015df5f833d75c4f757c2d6a01ca951d"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_status_t" title="mta_status_t"><span class="n"><span class="pre">mta_status_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mta_execute_model</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#c.mta_model_t" title="mta_model_t"><span class="n"><span class="pre">mta_model_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">model</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="system.html#c.mta_system_t" title="mta_system_t"><span class="n"><span class="pre">mta_system_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">systems</span></span>, <span class="n"><span class="pre">uintptr_t</span></span><span class="w"> </span><span class="n"><span class="pre">systems_count</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/c/labels.html#c.mts_labels_t" title="(in metatensor)"><span class="n"><span class="pre">mts_labels_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">selected_atoms</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">stream</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">requested_outputs_json</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">check_consistency</span></span>, <a class="reference external" href="https://docs.metatensor.org/latest/core/reference/c/tensor.html#c.mts_tensormap_t" title="(in metatensor)"><span class="n"><span class="pre">mts_tensormap_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">outputs</span></span>, <span class="n"><span class="pre">uintptr_t</span></span><span class="w"> </span><span class="n"><span class="pre">outputs_count</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.mta_execute_model" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Execute a model to compute the requested outputs for a set of systems</p>
+<p>This is the main entry point to run a model loaded through the C API. It validates the arguments and delegates the computation to the model’s <code class="docutils literal notranslate"><span class="pre">execute_inner</span></code> callback.</p>
+<p><p>The <code class="docutils literal notranslate"><span class="pre">stream</span></code> parameter is used to order the work done by metatomic and
+the model with the work done by the caller on devices with asynchronous
+execution (GPUs). A stream is the in-order queue of work for a device, and
+its value is interpreted according to the device of the systems:</p>
+<ul class="simple">
+<li><p>for CUDA devices, the value follows DLPack conventions: <code class="docutils literal notranslate"><span class="pre">1</span></code> is the
+legacy default stream, <code class="docutils literal notranslate"><span class="pre">2</span></code> is the per-thread default stream, and any
+other value is a <code class="docutils literal notranslate"><span class="pre">cudaStream_t</span></code>/<code class="docutils literal notranslate"><span class="pre">CUstream</span></code> created in the primary
+context of the device;</p></li>
+<li><p>for Metal devices, the value is a pointer to an <code class="docutils literal notranslate"><span class="pre">id&lt;MTLCommandQueue&gt;</span></code>
+created on the same device as the data. The caller must commit the
+command buffers producing the systems’ data to this queue before calling
+this function;</p></li>
+<li><p>streams are not supported for other devices (including CPU), and
+<code class="docutils literal notranslate"><span class="pre">stream</span></code> must be <code class="docutils literal notranslate"><span class="pre">NULL</span></code>.</p></li>
+</ul>
+<p>The values <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">-1</span></code> are never valid streams.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">stream</span></code> is not <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, the systems’ data must be ready on this
+stream; and the outputs will be ready on the same stream when this function
+returns, without the host being synchronized with the stream. The caller
+must synchronize the stream (for example with
+<a class="reference internal" href="#c.mta_stream_synchronize" title="mta_stream_synchronize"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_stream_synchronize()</span></code></a>) before accessing the outputs from the
+host.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">stream</span></code> is <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, all the work producing the systems’ data must be
+complete before calling this function, and all the work producing the
+outputs will be complete when this function returns.</p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – the model to execute </p></li>
+<li><p><strong>systems</strong> – array of <code class="docutils literal notranslate"><span class="pre">systems_count</span></code> systems to run the model on </p></li>
+<li><p><strong>systems_count</strong> – number of entries in <code class="docutils literal notranslate"><span class="pre">systems</span></code></p></li>
+<li><p><strong>selected_atoms</strong> – optional labels selecting the subset of atoms to compute outputs for, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> to use all atoms </p></li>
+<li><p><strong>stream</strong> – pointer to the stream on which the systems’ data is ready, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code>. </p></li>
+<li><p><strong>requested_outputs_json</strong> – JSON string containing an array of <code class="docutils literal notranslate"><span class="pre">Quantity</span></code>, one for each output the model should produce </p></li>
+<li><p><strong>check_consistency</strong> – if <code class="docutils literal notranslate"><span class="pre">true</span></code>, run additional checks on the inputs and on the data produced by the model </p></li>
+<li><p><strong>outputs</strong> – array of <code class="docutils literal notranslate"><span class="pre">outputs_count</span></code> tensor maps to fill, one per requested output and in the same order. The caller takes ownership of the returned tensor maps. </p></li>
+<li><p><strong>outputs_count</strong> – number of entries in <code class="docutils literal notranslate"><span class="pre">outputs</span></code>, must equal <code class="docutils literal notranslate"><span class="pre">requested_outputs_count</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">MTA_SUCCESS</span></code> on success, another status code on error (the message is available through <code class="docutils literal notranslate"><span class="pre">mta_last_error</span></code>) </p>
+</dd>
+</dl>
+</dd></dl>
+
+<section id="streams">
+<span id="c-streams"></span><h2>Streams<a class="headerlink" href="#streams" title="Link to this heading">¶</a></h2>
+<p>On devices with asynchronous execution (GPUs), <a class="reference internal" href="#c.mta_execute_model" title="mta_execute_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_execute_model()</span></code></a> takes
+a <code class="docutils literal notranslate"><span class="pre">stream</span></code> parameter, used to order the work done by metatomic and by the
+model with the work done by the caller. See <a class="reference internal" href="#c.mta_execute_model" title="mta_execute_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_execute_model()</span></code></a> for the
+possible values of this parameter, and the guarantees given by metatomic.</p>
+<p><a class="reference internal" href="#c.mta_stream_synchronize" title="mta_stream_synchronize"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_stream_synchronize()</span></code></a> can be used to wait for all the work submitted
+to a stream to finish, for example in models that can not submit their work
+directly to the caller’s stream, or before calling <a class="reference internal" href="system.html#c.mta_system_create" title="mta_system_create"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_system_create()</span></code></a>
+and <a class="reference internal" href="system.html#c.mta_system_add_pairs" title="mta_system_add_pairs"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_system_add_pairs()</span></code></a>, which require all the work producing their
+data to be complete.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.mta_stream_synchronize">
+<span class="target" id="metatomic_8h_1ad201b009144d6ebdc812b2f6dee2440f"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_status_t" title="mta_status_t"><span class="n"><span class="pre">mta_status_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mta_stream_synchronize</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">DLDevice</span></span><span class="w"> </span><span class="n"><span class="pre">device</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">stream</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.mta_stream_synchronize" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Block the calling thread until all the work submitted to a stream is complete.</p>
+<p><p>This is useful to fulfill the contract of <a class="reference internal" href="#c.mta_execute_model" title="mta_execute_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_execute_model()</span></code></a> when
+a model can not submit its work directly to the caller’s stream (for
+example, because the library used by the model manages its own streams).
+See <a class="reference internal" href="#c.mta_execute_model" title="mta_execute_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_execute_model()</span></code></a> for the possible values of <code class="docutils literal notranslate"><span class="pre">stream</span></code>.</p>
+<p>This function does nothing if <code class="docutils literal notranslate"><span class="pre">stream</span></code> is <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, since there is no
+outstanding work in this case.</p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>device</strong> – the device on which the stream lives </p></li>
+<li><p><strong>stream</strong> – pointer to the stream to synchronize, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">MTA_SUCCESS</span></code> on success, or another status code if an error occurs. You can get more details about the error with <code class="docutils literal notranslate"><span class="pre">mta_last_error</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<hr class="docutils" />
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.mta_model_t">
+<span class="target" id="structmta__model__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mta_model_t</span></span></span><a class="headerlink" href="#c.mta_model_t" title="Link to this definition">¶</a><br /></dt>
+<dd><p>A model that computes physical properties of atomistic systems.</p>
+<p><code class="docutils literal notranslate"><a class="reference internal" href="#structmta__model__t"><span class="std std-ref"><span class="pre">mta_model_t</span></span></a></code> is a small virtual table: <code class="docutils literal notranslate"><span class="pre">data</span></code> holds the model’s own state, and the function pointers describe what the model can do. A model is usually produced by a plugin’s <code class="docutils literal notranslate"><span class="pre">load_model</span></code> callback (see <code class="docutils literal notranslate"><span class="pre">mta_load_model</span></code>) and then executed with <code class="docutils literal notranslate"><span class="pre">mta_execute_model</span></code>.</p>
+<p>Every callback receives <code class="docutils literal notranslate"><span class="pre">data</span></code> as its first argument. metatomic treats <code class="docutils literal notranslate"><span class="pre">data</span></code> as opaque and only hands it back to the callbacks. Callbacks should report any error by saving it with <code class="docutils literal notranslate"><span class="pre">mta_set_last_error</span></code> and returning a non-success <code class="docutils literal notranslate"><span class="pre">mta_status_t</span></code>. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.mta_model_t.data">
+<span class="target" id="structmta__model__t_1a51ce9795b4141fba4d2a296104d003f9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">data</span></span></span><a class="headerlink" href="#c.mta_model_t.data" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Opaque pointer to the model’s internal state</p>
+<p>Its layout and meaning are private to the model implementation. It is initialized by whoever creates the model (e.g. a plugin’s <code class="docutils literal notranslate"><span class="pre">load_model</span></code>) and released by <code class="docutils literal notranslate"><span class="pre">unload</span></code>. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.mta_model_t.unload">
+<span class="target" id="structmta__model__t_1a60904695c16350ebf4e3dbf57cf7b66e"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_status_t" title="mta_status_t"><span class="n"><span class="pre">mta_status_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unload</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">model_data</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.mta_model_t.unload" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Release the resources owned by <code class="docutils literal notranslate"><span class="pre">model_data</span></code></p>
+<p>Called exactly once when the model is no longer needed. May be <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if the model owns no resources.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param model_data<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the model’s <code class="docutils literal notranslate"><span class="pre">data</span></code> pointer </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">MTA_SUCCESS</span></code> on success, another status code on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.mta_model_t.capabilities">
+<span class="target" id="structmta__model__t_1ae80fc6f3a80a659bc31f9ac2e508e18d"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_status_t" title="mta_status_t"><span class="n"><span class="pre">mta_status_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">capabilities</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">model_data</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_string_t" title="mta_string_t"><span class="n"><span class="pre">mta_string_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">capabilities_json</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.mta_model_t.capabilities" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get the capabilities of the model as a JSON string.</p>
+<p>The expected JSON structure is documented in <a class="reference internal" href="../json-formats.html#core-json-model-capabilities"><span class="std std-ref">Model capabilities</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param model_data<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the model’s <code class="docutils literal notranslate"><span class="pre">data</span></code> pointer </p>
+</dd>
+<dt class="field-even">Param capabilities_json<span class="colon">:</span></dt>
+<dd class="field-even"><p>output string, set to a JSON-serialized <code class="docutils literal notranslate"><span class="pre">ModelCapabilities</span></code> object. The caller takes ownership and must free it with <code class="docutils literal notranslate"><span class="pre">mta_string_free</span></code>. </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">MTA_SUCCESS</span></code> on success, another status code on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.mta_model_t.metadata">
+<span class="target" id="structmta__model__t_1adb1346be1ee4a4b4c9cbe977bc00fb18"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_status_t" title="mta_status_t"><span class="n"><span class="pre">mta_status_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">metadata</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">model_data</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_string_t" title="mta_string_t"><span class="n"><span class="pre">mta_string_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">metadata_json</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.mta_model_t.metadata" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get metadata describing the model (name, authors, references, …) as a JSON string.</p>
+<p>The expected JSON structure is documented in <a class="reference internal" href="../json-formats.html#core-json-model-metadata"><span class="std std-ref">Model metadata</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param model_data<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the model’s <code class="docutils literal notranslate"><span class="pre">data</span></code> pointer </p>
+</dd>
+<dt class="field-even">Param metadata_json<span class="colon">:</span></dt>
+<dd class="field-even"><p>output string, set to a JSON-serialized <code class="docutils literal notranslate"><span class="pre">ModelMetadata</span></code> object. The caller takes ownership and must free it with <code class="docutils literal notranslate"><span class="pre">mta_string_free</span></code>. </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">MTA_SUCCESS</span></code> on success, another status code on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.mta_model_t.requested_pair_lists">
+<span class="target" id="structmta__model__t_1a7f05ecca5d9948f7b89c81a6e253de07"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_status_t" title="mta_status_t"><span class="n"><span class="pre">mta_status_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">requested_pair_lists</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">model_data</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">requested_outputs_json</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_string_t" title="mta_string_t"><span class="n"><span class="pre">mta_string_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pair_options_json</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.mta_model_t.requested_pair_lists" title="Link to this definition">¶</a><br /></dt>
+<dd><p>List the pair lists (neighbor lists) the model needs as input when computing the outputs in <code class="docutils literal notranslate"><span class="pre">requested_outputs_json</span></code>.</p>
+<p><p>The engine is expected to compute these and attach them to every system
+with <a class="reference internal" href="system.html#c.mta_system_add_pairs" title="mta_system_add_pairs"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_system_add_pairs()</span></code></a> before calling
+<a class="reference internal" href="#c.mta_execute_model" title="mta_execute_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_execute_model()</span></code></a>.</p>
+<p>The expected JSON structure for each pair list is documented in
+<a class="reference internal" href="../json-formats.html#core-json-pair-options"><span class="std std-ref">Pair list options</span></a>. <code class="docutils literal notranslate"><span class="pre">requested_outputs_json</span></code> should be a
+JSON array of <code class="docutils literal notranslate"><span class="pre">Quantity</span></code> objects, one per requested output. This
+structure is documented in <a class="reference internal" href="../json-formats.html#core-json-quantity"><span class="std std-ref">Quantities</span></a>.</p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param model_data<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the model’s <code class="docutils literal notranslate"><span class="pre">data</span></code> pointer </p>
+</dd>
+<dt class="field-even">Param requested_outputs_json<span class="colon">:</span></dt>
+<dd class="field-even"><p>the JSON string containing the list of requested outputs. </p>
+</dd>
+<dt class="field-odd">Param pair_options_json<span class="colon">:</span></dt>
+<dd class="field-odd"><p>output string, set to a JSON array of <code class="docutils literal notranslate"><span class="pre">PairListOptions</span></code> objects. The caller takes ownership and must free it with <code class="docutils literal notranslate"><span class="pre">mta_string_free</span></code>. </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">MTA_SUCCESS</span></code> on success, another status code on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.mta_model_t.requested_inputs">
+<span class="target" id="structmta__model__t_1ac95cfb169e0a4beadb1365fd9d7d3138"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_status_t" title="mta_status_t"><span class="n"><span class="pre">mta_status_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">requested_inputs</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">model_data</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">requested_outputs_json</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_string_t" title="mta_string_t"><span class="n"><span class="pre">mta_string_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">inputs_json</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.mta_model_t.requested_inputs" title="Link to this definition">¶</a><br /></dt>
+<dd><p>List the additional per-system inputs the model needs as a JSON string.</p>
+<p><p>These correspond to custom data the engine should attach to every system
+with <a class="reference internal" href="system.html#c.mta_system_add_custom_data" title="mta_system_add_custom_data"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_system_add_custom_data()</span></code></a> before execution.</p>
+<p>The expected JSON structure for each input is documented in
+<a class="reference internal" href="../json-formats.html#core-json-quantity"><span class="std std-ref">Quantities</span></a>. <code class="docutils literal notranslate"><span class="pre">requested_outputs_json</span></code> should be a
+JSON array of <code class="docutils literal notranslate"><span class="pre">Quantity</span></code> objects, one per requested output. This
+structure is documented in <a class="reference internal" href="../json-formats.html#core-json-quantity"><span class="std std-ref">Quantities</span></a>.</p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param model_data<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the model’s <code class="docutils literal notranslate"><span class="pre">data</span></code> pointer </p>
+</dd>
+<dt class="field-even">Param requested_outputs_json<span class="colon">:</span></dt>
+<dd class="field-even"><p>the JSON string containing the list of requested outputs. </p>
+</dd>
+<dt class="field-odd">Param inputs_json<span class="colon">:</span></dt>
+<dd class="field-odd"><p>output string, set to a JSON array of <code class="docutils literal notranslate"><span class="pre">Quantity</span></code> objects, one per requested input. The caller takes ownership and must free it with <code class="docutils literal notranslate"><span class="pre">mta_string_free</span></code>. </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">MTA_SUCCESS</span></code> on success, another status code on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.mta_model_t.execute_inner">
+<span class="target" id="structmta__model__t_1adcf0038839c0c88c89bc66d75c8a13a1"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="misc.html#c.mta_status_t" title="mta_status_t"><span class="n"><span class="pre">mta_status_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">execute_inner</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">model_data</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="system.html#c.mta_system_t" title="mta_system_t"><span class="n"><span class="pre">mta_system_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">systems</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">uintptr_t</span></span><span class="w"> </span><span class="n"><span class="pre">systems_count</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/c/labels.html#c.mts_labels_t" title="(in metatensor)"><span class="n"><span class="pre">mts_labels_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">selected_atoms</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">requested_outputs_json</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.metatensor.org/latest/core/reference/c/tensor.html#c.mts_tensormap_t" title="(in metatensor)"><span class="n"><span class="pre">mts_tensormap_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">outputs</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">uintptr_t</span></span><span class="w"> </span><span class="n"><span class="pre">outputs_count</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.mta_model_t.execute_inner" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Run the model and compute the requested outputs</p>
+<p>This performs the model’s actual computation. This should not be called
+directly, but rather through <a class="reference internal" href="#c.mta_execute_model" title="mta_execute_model"><code class="xref c c-func docutils literal notranslate"><span class="pre">mta_execute_model()</span></code></a>, which handles
+unit conversion and can check inputs and output data for consistency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param model_data<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the model’s <code class="docutils literal notranslate"><span class="pre">data</span></code> pointer </p>
+</dd>
+<dt class="field-even">Param systems<span class="colon">:</span></dt>
+<dd class="field-even"><p>array of <code class="docutils literal notranslate"><span class="pre">systems_count</span></code> systems to run the model on </p>
+</dd>
+<dt class="field-odd">Param systems_count<span class="colon">:</span></dt>
+<dd class="field-odd"><p>number of entries in <code class="docutils literal notranslate"><span class="pre">systems</span></code></p>
+</dd>
+<dt class="field-even">Param selected_atoms<span class="colon">:</span></dt>
+<dd class="field-even"><p>optional labels selecting the subset of atoms to compute outputs for, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> to use all atoms. When set, it has the dimensions <code class="docutils literal notranslate"><span class="pre">&quot;system&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;atom&quot;</span></code> holding 0-based indices. </p>
+</dd>
+<dt class="field-odd">Param stream<span class="colon">:</span></dt>
+<dd class="field-odd"><p>stream on which the systems’ data is ready, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code>. This is the same stream that was given to <code class="docutils literal notranslate"><span class="pre">mta_execute_model()</span></code>, see this function for the meaning of the possible values. If <code class="docutils literal notranslate"><span class="pre">stream</span></code> is not <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, the model must either submit its work to this stream, or synchronize its own work with this stream; and the outputs must be ready on this stream when this function returns. If <code class="docutils literal notranslate"><span class="pre">stream</span></code> is <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, the model must wait for all its work to finish before returning. </p>
+</dd>
+<dt class="field-even">Param requested_outputs_json<span class="colon">:</span></dt>
+<dd class="field-even"><p>JSON string containing an array of <code class="docutils literal notranslate"><span class="pre">Quantity</span></code>, one for each output the model should produce </p>
+</dd>
+<dt class="field-odd">Param outputs<span class="colon">:</span></dt>
+<dd class="field-odd"><p>array of <code class="docutils literal notranslate"><span class="pre">outputs_count</span></code> tensor maps to fill, one per requested output and in the same order </p>
+</dd>
+<dt class="field-even">Param outputs_count<span class="colon">:</span></dt>
+<dd class="field-even"><p>number of entries in <code class="docutils literal notranslate"><span class="pre">outputs</span></code>, must equal <code class="docutils literal notranslate"><span class="pre">requested_outputs_count</span></code></p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">MTA_SUCCESS</span></code> on success, another status code on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="plugin.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Plugin system</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="system.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">System</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, the metatomic developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Model</a><ul>
+<li><a class="reference internal" href="#c.mta_load_model"><code class="docutils literal notranslate"><span class="pre">mta_load_model()</span></code></a></li>
+<li><a class="reference internal" href="#c.mta_execute_model"><code class="docutils literal notranslate"><span class="pre">mta_execute_model()</span></code></a></li>
+<li><a class="reference internal" href="#streams">Streams</a><ul>
+<li><a class="reference internal" href="#c.mta_stream_synchronize"><code class="docutils literal notranslate"><span class="pre">mta_stream_synchronize()</span></code></a></li>
+<li><a class="reference internal" href="#c.mta_model_t"><code class="docutils literal notranslate"><span class="pre">mta_model_t</span></code></a><ul>
+<li><a class="reference internal" href="#c.mta_model_t.data"><code class="docutils literal notranslate"><span class="pre">data</span></code></a></li>
+<li><a class="reference internal" href="#c.mta_model_t.unload"><code class="docutils literal notranslate"><span class="pre">unload</span></code></a></li>
+<li><a class="reference internal" href="#c.mta_model_t.capabilities"><code class="docutils literal notranslate"><span class="pre">capabilities</span></code></a></li>
+<li><a class="reference internal" href="#c.mta_model_t.metadata"><code class="docutils literal notranslate"><span class="pre">metadata</span></code></a></li>
+<li><a class="reference internal" href="#c.mta_model_t.requested_pair_lists"><code class="docutils literal notranslate"><span class="pre">requested_pair_lists</span></code></a></li>
+<li><a class="reference internal" href="#c.mta_model_t.requested_inputs"><code class="docutils literal notranslate"><span class="pre">requested_inputs</span></code></a></li>
+<li><a class="reference internal" href="#c.mta_model_t.execute_inner"><code class="docutils literal notranslate"><span class="pre">execute_inner</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/toggleprompt.js?v=5801b3bb"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/js/custom.js?v=4b1677b9"></script>
+    <script data-domain="docs.metatensor.org" defer="defer" src="https://plausible.io/js/script.js"></script>
+    </body>
+</html>
